@@ -35,7 +35,7 @@ export default defineConfig({
 					],
 				},
 				{
-					label: 'Skills (14)',
+					label: 'Skills (15)',
 					items: [
 						{ label: 'Prototyping, Design & QA', slug: 'skills/prototyping-and-design' },
 						{ label: 'Research, Planning & Building', slug: 'skills/planning-and-building' },

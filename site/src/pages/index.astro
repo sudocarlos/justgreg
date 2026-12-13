@@ -19,6 +19,7 @@ const skillGroups = [
 		href: '/skills/planning-and-building/',
 		items: [
 			{ name: 'gitscout', desc: 'Search GitHub & GitLab for existing open-source tools before building.', slug: '/skills/planning-and-building/#gitscout' },
+			{ name: 'cli-design', desc: 'Human- and agent-ergonomic conventions for CLIs and skill scripts.', slug: '/skills/planning-and-building/#cli-design' },
 			{ name: 'plan-workflow', desc: 'Plan approval, issue & draft PR, git worktree, review, and merge.', slug: '/skills/planning-and-building/#plan-workflow' },
 			{ name: 'implement', desc: 'Confirm model tier and execute approved plans in an isolated subagent.', slug: '/skills/planning-and-building/#implement' },
 			{ name: 'spec-docs', desc: 'Per-feature behavioral specs paired with verification tests.', slug: '/skills/planning-and-building/#spec-docs' },
@@ -34,7 +35,7 @@ const skillGroups = [
 			{ name: 'contributing-doc', desc: 'Capture real repo conventions and UX rules in CONTRIBUTING.md.', slug: '/skills/shipping-and-hygiene/#contributing-doc' },
 			{ name: 'github-release', desc: 'Tag scheme detection, release notes, and approval-gated releases.', slug: '/skills/shipping-and-hygiene/#github-release' },
 			{ name: 'github-pages', desc: 'Create, edit, and deploy GitHub Pages sites and docs with Starlight.', slug: '/skills/shipping-and-hygiene/#github-pages' },
-			{ name: 'skill-authoring', desc: 'Self-contained relative paths and verification rules for new skills.', slug: '/skills/shipping-and-hygiene/#skill-authoring' },
+			{ name: 'skill-authoring', desc: 'Triggerable frontmatter, progressive disclosure, data boundaries, and shell hygiene.', slug: '/skills/shipping-and-hygiene/#skill-authoring' },
 		],
 	},
 ];
@@ -90,17 +91,17 @@ const harnesses = {
 	agy: {
 		label: 'Antigravity',
 		code: 'agy plugin install https://github.com/sudocarlos/justgreg',
-		note: 'Auto-loads .antigravity-plugin/plugin.json, rules/AGENTS.md, hooks.json, agents/implementer.md, and all 14 skills.',
+		note: 'Auto-loads .antigravity-plugin/plugin.json, rules/AGENTS.md, hooks.json, agents/implementer.md, and all 15 skills.',
 	},
 	claude: {
 		label: 'Claude Code',
 		code: '/plugin marketplace add sudocarlos/justgreg\n/plugin install justgreg@justgreg-marketplace',
-		note: 'Run both commands in Claude Code. Auto-loads all 14 skills, registers implementer, and injects rules on SessionStart.',
+		note: 'Run both commands in Claude Code. Auto-loads all 15 skills, registers implementer, and injects rules on SessionStart.',
 	},
 	codex: {
 		label: 'Codex',
 		code: 'codex plugin marketplace add sudocarlos/justgreg\ncodex plugin add justgreg@justgreg-marketplace',
-		note: 'Auto-loads all 14 skills and injects Codex rules via SessionStart hook.',
+		note: 'Auto-loads all 15 skills and injects Codex rules via SessionStart hook.',
 	},
 	opencode: {
 		label: 'OpenCode',
@@ -173,7 +174,7 @@ const harnessEntries = Object.entries(harnesses);
 				<div class="hero-copy">
 					<div class="hero-lockup">
 						<Image src={logoImg} alt="justgreg hand-drawn portrait logo" width={56} height={56} class="hero-logo" loading="eager" />
-						<div class="eyebrow">14 skills · 4 harnesses · MIT</div>
+						<div class="eyebrow">15 skills · 4 harnesses · MIT</div>
 					</div>
 					<h1 id="hero-title">Describe what you want. Let the right workflow run.</h1>
 					<p class="lead">
@@ -285,11 +286,11 @@ const harnessEntries = Object.entries(harnesses);
 				</div>
 			</section>
 
-			<!-- 14-Skill Directory -->
+			<!-- 15-Skill Directory -->
 			<section id="skills" class="skills-section" aria-labelledby="skills-heading">
 				<div class="section-head">
 					<div>
-						<h2 id="skills-heading">All 14 bundled skills</h2>
+						<h2 id="skills-heading">All 15 bundled skills</h2>
 						<p class="muted">Every skill works standalone and follows the same harness-neutral rules.</p>
 					</div>
 					<a href="/getting-started/safety-rules/" class="text-link">Read core safety rules →</a>

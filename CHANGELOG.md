@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
+### Added
+- `cli-design` skill (15th bundled skill) for designing human- and agent-ergonomic Python/shell CLIs and skill scripts (single root command, stdlib-first / optional PEP 723, `-n/--limit`, `--json`, `--dry-run`, `-V/--version`, `--debug`, self-documenting `--help`, `stdout`/`stderr` discipline, exit codes `0`/`1`/`2`, XDG/home user state, TLS/timeout safety, and offline unit tests).
+
+### Changed
+- Rewrote `skill-authoring` to focus on triggerable frontmatter, progressive disclosure, strict bundled-assets vs. user-home/XDG data boundaries, shell hygiene, and `cli-design` alignment (removed unused binary-bootstrap boilerplate and inverted `<skill>/data/` write rule).
+- Tightened `plan-workflow` triggers in `rules/AGENTS.md` and `skills/plan-workflow/SKILL.md` so non-trivial features, fixes, and refactors default to worktree + PR workflow unless the user asks to work directly on the default branch.
+- Aligned `gitscout` (`v1.3.0`) as the reference CLI script: added `-V/--version`, `--debug`, `-n` alias for `--limit`, `--json` on `peek` and `tree`, GitHub URL normalization, `RawDescriptionHelpFormatter` help examples, exit `1` for API/network errors, `stderr` truncation/fetch notices, explicit TLS + response byte cap, and freshness/archived scoring adjustments.
+
 ## [0.1.1] - 2026-12-13
 
 ### Changed

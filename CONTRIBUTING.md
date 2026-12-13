@@ -50,7 +50,7 @@ Maintainer guide for developing `justgreg` itself. This file is **not** loaded a
 
 ## Vendoring & Authoring Rules
 
-1. **Skills name actions; `rules/AGENTS.md` holds shared rules; `harnesses/<harness>/AGENTS.md` names tools.** Keep all 14 `skills/<name>/SKILL.md` files and `rules/AGENTS.md` 100% harness-neutral (no `harnesses/*/skills/` duplicates and no harness-specific sections in `rules/AGENTS.md`). Put harness-native approval UI, progress, subagent, and browser tool mappings symmetrically under `harnesses/<harness>/AGENTS.md`:
+1. **Skills name actions; `rules/AGENTS.md` holds shared rules; `harnesses/<harness>/AGENTS.md` names tools.** Keep all 15 `skills/<name>/SKILL.md` files and `rules/AGENTS.md` 100% harness-neutral (no `harnesses/*/skills/` duplicates and no harness-specific sections in `rules/AGENTS.md`). Put harness-native approval UI, progress, subagent, and browser tool mappings symmetrically under `harnesses/<harness>/AGENTS.md`:
    - Antigravity: `rules/AGENTS.md` (auto-loaded at plugin root) + `harnesses/antigravity/AGENTS.md` (auto-injected by root `hooks.json` -> `hooks/session-start.mjs antigravity`)
    - Claude Code: `rules/AGENTS.md` + `harnesses/claude-code/AGENTS.md` (composed and auto-injected by `hooks/claude-code-hooks.json` -> `hooks/session-start.mjs claude-code`)
    - Codex: `rules/AGENTS.md` + `harnesses/codex/AGENTS.md` (composed and auto-injected by `hooks/codex-hooks.json` -> `hooks/session-start.mjs codex`)

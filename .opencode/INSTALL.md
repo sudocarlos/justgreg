@@ -2,7 +2,7 @@
 
 ## Native plugin install (recommended)
 
-Add justgreg to your `opencode.json` and restart OpenCode. The bundled `.opencode/plugins/justgreg.js` loader automatically registers all 14 skills, creates slash commands for each skill, and injects `rules/AGENTS.md` + `harnesses/opencode/AGENTS.md` (core rules, native approval UI, and OpenCode tool mappings) into top-level sessions while skipping child subagents.
+Add justgreg to your `opencode.json` and restart OpenCode. The bundled `.opencode/plugins/justgreg.js` loader automatically registers all 15 skills, creates slash commands for each skill, and injects `rules/AGENTS.md` + `harnesses/opencode/AGENTS.md` (core rules, native approval UI, and OpenCode tool mappings) into top-level sessions while skipping child subagents.
 
 - **OpenCode V1:**
   ```json

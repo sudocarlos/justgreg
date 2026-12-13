@@ -1,9 +1,9 @@
 ---
 title: Research, Planning & Building
-description: Open-source scouting, plan-and-worktree workflows, isolated implementation subagents, specs, and handoffs.
+description: Open-source scouting, CLI design, plan-and-worktree workflows, isolated implementation subagents, specs, and handoffs.
 ---
 
-Use these five skills to avoid reinventing existing open-source tools, plan changes cleanly, execute in isolation, and keep context crisp across sessions.
+Use these six skills to avoid reinventing existing open-source tools, build clean CLI tools and skill scripts, plan changes safely, execute in isolation, and keep context crisp across sessions.
 
 ## gitscout
 
@@ -15,9 +15,17 @@ Stdlib-only Python CLI (`skills/gitscout/scripts/gitscout.py`) that searches **G
 
 Decision order: **adopt as-is** -> **vendor & adapt** (keeping license and credit) -> **build new** only when nothing fits.
 
+## cli-design
+
+Conventions for designing, building, or refactoring Python/shell CLIs and bundled skill scripts for both humans and AI agents (`gitscout.py` is the reference implementation):
+
+- **Structure & deps:** one root entry point with clean subcommands (`<verb>` or `<noun> <verb>`), Python 3 stdlib by default (or approved PEP 723 inline scripts).
+- **Flags & help:** `-n`/`--limit`, `--json`, `--dry-run` on mutations, `-V`/`--version`, `--debug`, non-interactive errors, and `RawDescriptionHelpFormatter` `--help` examples.
+- **Streams, state & safety:** pure data on `stdout`, diagnostics on `stderr`, exit codes `0`/`1`/`2`, user state under home/XDG directories, TLS + timeouts, and offline unit tests.
+
 ## plan-workflow
 
-End-to-end discipline for non-trivial features, fixes, or refactors that end in a pull request:
+End-to-end discipline for non-trivial features, fixes, or refactors (default unless you ask to work directly on the default branch):
 
 1. Draft a plan and obtain explicit user approval before editing code.
 2. Open a GitHub issue and draft PR, then isolate changes in a dedicated `git worktree`.
