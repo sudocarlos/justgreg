@@ -1,0 +1,75 @@
+---
+title: Install & Setup
+description: Install justgreg natively in Antigravity, Claude Code, Codex, or OpenCode.
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+
+`justgreg` ships one platform-neutral `skills/` folder (all 14 skills), vendored per-harness `AGENTS.md` tool mappings, and native `implementer` subagent definitions — no manual skill overlay copying required.
+
+## Choose your harness
+
+<Tabs syncKey="harness">
+  <TabItem label="Antigravity">
+Install directly from GitHub:
+
+```bash
+agy plugin install https://github.com/sudocarlos/justgreg
+```
+
+Or copy a local checkout into `~/.gemini/config/plugins/justgreg`:
+
+```bash
+cp -R . ~/.gemini/config/plugins/justgreg
+```
+
+Antigravity auto-loads `.antigravity-plugin/plugin.json`, `rules/AGENTS.md`, `hooks.json` (injects `harnesses/antigravity/AGENTS.md` on `SessionStart`), `agents/implementer.md`, and all 14 skills.
+  </TabItem>
+  <TabItem label="Claude Code">
+Install directly via Claude Code's plugin marketplace (two prompts):
+
+```text
+/plugin marketplace add sudocarlos/justgreg
+```
+
+```text
+/plugin install justgreg@justgreg-marketplace
+```
+
+The Claude Code plugin auto-loads all 14 skills, registers `harnesses/claude-code/agents/implementer.md`, and injects `rules/AGENTS.md` + `harnesses/claude-code/AGENTS.md` (`AskUserQuestion`, `EnterPlanMode`/`ExitPlanMode`, `Agent`) on top-level `SessionStart`.
+  </TabItem>
+  <TabItem label="Codex">
+Register the marketplace, then install the plugin (`<plugin>@<marketplace>`):
+
+```bash
+codex plugin marketplace add sudocarlos/justgreg
+codex plugin add justgreg@justgreg-marketplace
+```
+
+You can also launch `codex`, run `/plugins`, find the **justgreg** marketplace, and select **Install**. The Codex plugin auto-loads all 14 skills and injects `rules/AGENTS.md` + `harnesses/codex/AGENTS.md` (`update_plan`, `spawn_agent`) via `SessionStart` hook.
+
+To also register the custom `implementer` agent type in Codex, copy `harnesses/codex/agents/implementer.toml` to `~/.codex/agents/implementer.toml`.
+  </TabItem>
+  <TabItem label="OpenCode">
+Add `justgreg` to your `opencode.json` (auto-loads all 14 skills and injects `rules/AGENTS.md` + `harnesses/opencode/AGENTS.md` on top-level sessions while skipping child subagents):
+
+- **OpenCode V1:**
+  ```json
+  { "plugin": ["justgreg@git+https://github.com/sudocarlos/justgreg.git"] }
+  ```
+- **OpenCode V2 (2.0.4+):**
+  ```json
+  { "plugins": ["justgreg@git+https://github.com/sudocarlos/justgreg.git"] }
+  ```
+
+To also enable the `implementer` subagent, copy `harnesses/opencode/agents/implementer.md` into `~/.config/opencode/agents/`.
+  </TabItem>
+</Tabs>
+
+<Aside type="tip" title="Verify your install">
+Start a fresh session in your harness and ask:
+
+> *"Scout open-source projects before we build a markdown invoice generator."*
+
+Your agent should automatically load `gitscout` and search GitHub and GitLab without cloning unreviewed code.
+</Aside>

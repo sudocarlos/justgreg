@@ -1,0 +1,18 @@
+{
+  "name": "justgreg",
+  "displayName": "justgreg",
+  "version": "0.1.0",
+  "description": "Multi-harness vibe-coding and engineering toolkit: rapid CRUD prototyping, UI design, open-source scouting, structured planning, QA, and PR workflows.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "sudocarlos",
+    "url": "https://github.com/sudocarlos"
+  },
+  "homepage": "https://justgreg.dev",
+  "repository": "https://github.com/sudocarlos/justgreg",
+  "suggestedPrompts": [
+    "Build a clickable prototype for an app idea I have",
+    "Scout open-source projects before we build this feature",
+    "Plan and implement a change with review and tests"
+  ]
+}

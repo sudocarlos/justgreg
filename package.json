@@ -1,0 +1,10 @@
+{
+  "name": "justgreg",
+  "version": "0.1.0",
+  "description": "OpenCode plugin entrypoint for justgreg (multi-harness vibe-coding and engineering toolkit)",
+  "type": "module",
+  "main": ".opencode/plugins/justgreg.js",
+  "license": "MIT",
+  "homepage": "https://justgreg.dev",
+  "repository": "https://github.com/sudocarlos/justgreg"
+}

@@ -1,0 +1,26 @@
+/* Shared Starlight theme overrides for justgreg.dev
+ * Clean, calm neutral surfaces + crisp dark-mode inversion for the hand-drawn ink logo.
+ */
+
+:root {
+	--sl-color-accent-low: #172536;
+	--sl-color-accent: #2563eb;
+	--sl-color-accent-high: #bfdbfe;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #dbeafe;
+	--sl-color-accent: #1d4ed8;
+	--sl-color-accent-high: #1e3a8a;
+}
+
+/* Keep the transparent black-ink portrait logo crisp on dark backgrounds */
+:root[data-theme='dark'] .site-title img {
+	filter: invert(1);
+}
+
+.site-title img {
+	height: 1.75rem;
+	width: auto;
+	object-fit: contain;
+}

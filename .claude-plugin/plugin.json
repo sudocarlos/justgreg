@@ -1,0 +1,24 @@
+{
+  "name": "justgreg",
+  "version": "0.1.0",
+  "description": "Multi-harness vibe-coding and engineering toolkit: rapid CRUD prototyping, UI design, open-source scouting, structured planning, QA, and PR workflows.",
+  "author": {
+    "name": "sudocarlos",
+    "url": "https://github.com/sudocarlos"
+  },
+  "homepage": "https://justgreg.dev",
+  "repository": "https://github.com/sudocarlos/justgreg",
+  "license": "MIT",
+  "hooks": "./hooks/claude-code-hooks.json",
+  "agents": [
+    "./harnesses/claude-code/agents/implementer.md"
+  ],
+  "keywords": [
+    "vibe-coding",
+    "rapid-prototype",
+    "ui-design",
+    "workflow",
+    "skills",
+    "gitscout"
+  ]
+}

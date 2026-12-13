@@ -1,0 +1,30 @@
+---
+title: Supported Harnesses
+description: How justgreg maps one set of 14 skills onto native tools across Antigravity, Claude Code, Codex, and OpenCode.
+---
+
+`justgreg` keeps all 14 `skills/<name>/SKILL.md` files and `rules/AGENTS.md` 100% harness-neutral. Each harness gets a small, symmetrical tool-mapping file under `harnesses/<harness>/AGENTS.md` so approval prompts, subagents, and browser checks always use native capabilities.
+
+## Capability matrix
+
+| Capability | Antigravity | Claude Code | Codex (CLI / App) | OpenCode |
+| :--- | :--- | :--- | :--- | :--- |
+| **Plan & Approval UI** | `ask_question`, plan artifact (`RequestFeedback: true`), `update_steps` | `AskUserQuestion`, `EnterPlanMode` / `ExitPlanMode`, `TodoWrite` | `request_user_input`, `update_plan` | `question`, read-only plan mode, `todowrite` |
+| **Subagents** | `invoke_subagent` (`agents/implementer.md`) | `Agent` (`harnesses/claude-code/agents/implementer.md`) | `spawn_agent` (`harnesses/codex/agents/implementer.toml`) | `task` (`harnesses/opencode/agents/implementer.md`) |
+| **Rule Injection** | Root `rules/AGENTS.md` + `hooks.json` (`SessionStart`) | `hooks/claude-code-hooks.json` (`SessionStart`) | `hooks/codex-hooks.json` (`SessionStart`) | `.opencode/plugins/justgreg.js` (V1 & V2, child-session gated) |
+| **Browser QA** | Built-in `browser` subagent | Playwright / Chrome DevTools MCP | Playwright / Chrome DevTools MCP | Configured browser MCP |
+| **Plugin Manifest** | `.antigravity-plugin/plugin.json` | `.claude-plugin/plugin.json` + `marketplace.json` | `.codex-plugin/plugin.json` + `.agents/plugins/marketplace.json` | `package.json`, `index.js`, `.opencode/plugins/` |
+
+## Child-session safety
+
+Top-level sessions receive the planning and approval controller rules, while child subagents (such as `implementer`) are kept free of controller planning loops so they execute approved plans directly without re-planning.
+
+## Verifying parity
+
+Maintainers can run the bundled automated verification suite from the repository root:
+
+```bash
+node --test tests/verify.mjs
+```
+
+It validates every JSON manifest, `SessionStart` hook output for Antigravity, Claude Code, and Codex, OpenCode V1/V2 skill loading and child-session rule gating, `AGENTS.md` parity, and strict shell hygiene across all 14 skills.

@@ -1,0 +1,43 @@
+{
+  "name": "justgreg",
+  "version": "0.1.0",
+  "description": "Multi-harness vibe-coding and engineering toolkit: rapid CRUD prototyping, UI design, open-source scouting, structured planning, QA, and PR workflows.",
+  "author": {
+    "name": "sudocarlos",
+    "url": "https://github.com/sudocarlos"
+  },
+  "homepage": "https://justgreg.dev",
+  "repository": "https://github.com/sudocarlos/justgreg",
+  "license": "MIT",
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json",
+  "keywords": [
+    "vibe-coding",
+    "rapid-prototype",
+    "ui-design",
+    "workflow",
+    "skills",
+    "gitscout"
+  ],
+  "interface": {
+    "displayName": "justgreg",
+    "shortDescription": "Vibe-coding & engineering starter toolkit",
+    "longDescription": "Zero-build CRUD prototyping, anti-slop UI design, GitHub/GitLab open-source scouting, browser QA, and structured plan-to-PR workflows.",
+    "developerName": "sudocarlos",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Build a clickable prototype for an app idea I have",
+      "Scout open-source projects before we build this feature",
+      "Plan and implement a change with review and tests"
+    ],
+    "websiteURL": "https://justgreg.dev",
+    "supportURL": "https://github.com/sudocarlos/justgreg/issues",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  }
+}
