@@ -376,7 +376,7 @@ try:
 
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-        gitscout.main(["peek", "https://github.com/octocat/hello-world", "README.md", "--ref", "main", "--json", "--debug"])
+        gitscout.main(["--debug", "peek", "https://github.com/octocat/hello-world", "README.md", "--ref", "main", "--json"])
     assert gitscout.DEBUG is True
     peek_json = json.loads(out.getvalue())
     assert peek_json["repo"] == "octocat/hello-world"
@@ -400,16 +400,38 @@ try:
     assert len(tree_json["entries"]) == 1
     assert "showing 1 of 2" in err.getvalue()
 
-    # Network/API failures must exit 1 (not 2)
+    # Network/API failures must exit 1 (not 2) across tree, peek, and search
     gitscout.github_json = lambda path, timeout=20: (None, "HTTP 503")
     err = io.StringIO()
     try:
         with contextlib.redirect_stderr(err):
             gitscout.cmd_tree("octocat/hello-world", ref="main")
-        raise AssertionError("expected SystemExit on API failure")
+        raise AssertionError("expected SystemExit on tree API failure")
     except SystemExit as exc:
-        assert exc.code == 1, f"expected exit 1 on API failure, got {exc.code}"
+        assert exc.code == 1, f"expected exit 1 on tree API failure, got {exc.code}"
         assert "HTTP 503" in err.getvalue()
+
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err):
+            gitscout.main(["search", "alpine", "--github-only"])
+        raise AssertionError("expected SystemExit when all requested search forges fail")
+    except SystemExit as exc:
+        assert exc.code == 1, f"expected exit 1 when search fails, got {exc.code}"
+        assert "HTTP 503" in err.getvalue()
+
+    def failing_http_get(url, timeout=20, headers=None):
+        raise OSError("network down")
+    gitscout.http_get = failing_http_get
+    out, err = io.StringIO(), io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            gitscout.cmd_peek("octocat/hello-world", ["README.md"], ref="main", as_json=True)
+        raise AssertionError("expected SystemExit when all peek paths fail")
+    except SystemExit as exc:
+        assert exc.code == 1, f"expected exit 1 when all peek paths fail, got {exc.code}"
+        assert json.loads(out.getvalue())["files"][0]["error"] == "OSError"
+        assert "fetch failed" in err.getvalue()
 finally:
     gitscout.DEBUG = False
     gitscout.resolve_repo = orig_resolve

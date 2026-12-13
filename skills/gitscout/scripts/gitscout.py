@@ -119,7 +119,7 @@ def search_github(kw_list, per_page=10):
         f"/search/repositories?q={q}&per_page={per_page}")
     if err or not isinstance(rows, dict):
         print(f"[github: search skipped — {err or 'unexpected response'}]", file=sys.stderr)
-        return []
+        return None
     out = []
     for it in rows.get("items", []):
         stars = it.get("stargazers_count", 0) or 0
@@ -149,7 +149,7 @@ def search_gitlab(kw_list, per_page=10):
         f"/projects?search={q}&per_page={per_page}&order_by=last_activity_at")
     if err or not isinstance(rows, list):
         print(f"[gitlab: search skipped — {err or 'unexpected response'}]", file=sys.stderr)
-        return []
+        return None
     out = []
     for it in rows:
         stars = it.get("star_count", 0) or 0
@@ -243,6 +243,7 @@ def cmd_peek(repo, paths, ref=None, max_chars=16000, max_files=8, as_json=False)
               f"read the rest in a second call]", file=sys.stderr)
         paths = paths[:max_files]
     json_files = []
+    fetched = 0
     for p in paths:
         p = p.lstrip("/")
         enc = urllib.parse.quote(p)
@@ -257,6 +258,7 @@ def cmd_peek(repo, paths, ref=None, max_chars=16000, max_files=8, as_json=False)
             if as_json:
                 json_files.append(dict(path=p, error=err_msg))
             continue
+        fetched += 1
         binary = blob[:2048].find(b"\0") != -1
         text = "" if binary else blob.decode("utf-8", errors="replace")
         truncated = (not binary) and len(text) > max_chars
@@ -285,6 +287,8 @@ def cmd_peek(repo, paths, ref=None, max_chars=16000, max_files=8, as_json=False)
             url=repo_url,
             files=json_files,
         ), indent=1))
+    if fetched == 0:
+        sys.exit(1)
 
 
 def cmd_tree(repo, ref=None, max_entries=400, as_json=False):
@@ -448,14 +452,21 @@ def main(argv=None):
         want_gh = True
         want_gl = not args.no_gitlab
 
+    requested = []
     gh_rows = []
     if want_gh:
         print("[github: searching …]", file=sys.stderr)
         gh_rows = search_github(kw, per_page=args.limit)
+        requested.append(gh_rows)
     gl_rows = []
     if want_gl:
         print("[gitlab: searching …]", file=sys.stderr)
         gl_rows = search_gitlab(kw, per_page=args.limit)
+        requested.append(gl_rows)
+    if requested and all(r is None for r in requested):
+        sys.exit(1)
+    gh_rows = gh_rows or []
+    gl_rows = gl_rows or []
 
     if args.json:
         print(json.dumps(dict(
