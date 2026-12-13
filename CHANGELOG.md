@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-13
+
 ### Changed
 - Renamed the `dogfood` skill to `webapp-qa` (including `templates/qa-report-template.md`, default output directory `./qa-output`, and docs/site links).
+
+### Fixed
+- Removed the `update_focus` phase-transition nudge from Antigravity's `SessionStart` tool mapping (`harnesses/antigravity/AGENTS.md`) to reduce unnecessary tool-call noise.
 
 ## [0.1.0] - 2026-12-12
 

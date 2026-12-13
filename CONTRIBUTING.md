@@ -67,7 +67,12 @@ Maintainer guide for developing `justgreg` itself. This file is **not** loaded a
 ## Versioning, Changelog & Verification Checklist
 
 - **Versioning:** Semantic Versioning (`vMAJOR.MINOR.PATCH`). Pre-1.0 releases start at `0.1.0`.
-- **Changelog:** Add user-facing changes under `## [Unreleased]` in `CHANGELOG.md` (Keep a Changelog format), then roll into `## [X.Y.Z] - YYYY-MM-DD` on release.
+- **Automatic version bumps:** Every user-facing plugin change (changes under `rules/`, `harnesses/`, `hooks/`, `hooks.json`, `skills/`, `agents/`, `.opencode/`, or `index.js`) **must** bump the version across all 5 manifests and add a matching entry in `CHANGELOG.md` as part of the change so plugin managers and users detect updates cleanly:
+  - `fix` / behavior tweak -> **patch** (`0.1.0` -> `0.1.1`)
+  - `feat` / new skill or capability -> **minor** (`0.1.1` -> `0.2.0`)
+  - breaking change (`!`) -> **major** (or minor while pre-1.0 if explicitly decided)
+  - Skip version bumps for docs/site-only (`site/`, `README.md`, `CONTRIBUTING.md`) or internal test/CI/chore changes that do not alter the shipped plugin.
+- **Changelog:** Record user-facing changes in `CHANGELOG.md` (Keep a Changelog format) under the new `## [X.Y.Z] - YYYY-MM-DD` heading when bumping the version (or under `## [Unreleased]` for staged work not yet bumped).
 - **Bump version in all 5 manifests together:**
   1. `.antigravity-plugin/plugin.json`
   2. `.claude-plugin/plugin.json`
