@@ -1,52 +1,48 @@
 ---
 name: skill-authoring
-description: Conventions for authoring and editing skills — self-contained relative paths, pinned binary dependencies, security hygiene, and end-to-end verification. Use when creating or editing a skill's SKILL.md, scripts, references, or templates.
+description: Conventions for authoring and editing portable, multi-harness skills — triggerable frontmatter, progressive disclosure, bundled-vs-user data boundaries, strict shell hygiene, and verification. Use when creating or editing a skill's SKILL.md, references, templates, or scripts; for CLI script design details, pair with cli-design.
 ---
 
 # Skill Authoring
 
-Standing preferences for skills you create or edit. Apply them at creation time, not as a retrofit pass.
+Standing rules for skills you create or edit. Apply them at creation time, not as a retrofit pass.
 
-## Self-containment (always-on)
+## Frontmatter & triggering
 
-- Never mention, reference, or rely on system or home paths (`~/...`, `/home/<user>/...`) for files a skill owns. Place supporting files inside the skill directory (`data/`, `references/`, `scripts/`, `templates/`) and reference them by **relative path** everywhere: `SKILL.md` prose, script code, error messages, and docstrings.
-- Do not bootstrap skill data from scratch or temp directories that may be pruned; snapshot persistent datasets into the skill's `data/` directory so the skill owns them.
-- Write-side outputs (append logs, crawl results) also go under the skill's `data/` directory.
-- Tool shims on `PATH` may legitimately point at an absolute install path, but skill docs should describe them portably (e.g., "run `python3 scripts/<tool>.py ...`, or `<tool>` if shimmed on `PATH`").
+- Every `SKILL.md` must have YAML frontmatter with `name` matching the skill's folder name (lowercase kebab-case).
+- Write a crisp `description` stating **what** the skill does, **when** to use it, and (when easily confused with adjacent work) **when not** to use it.
 
-## Scripts that read bundled files
+## Progressive disclosure
 
-Resolve bundled paths from the script's own location, never `os.path.expanduser`:
+- Keep `SKILL.md` concise and scannable — put the core rules and decision order in `SKILL.md`, and push bulky reference tables, templates, or detailed CLI examples into `references/`, `templates/`, or a bundled script's `--help`.
+- Never pad a skill with boilerplate nobody needs.
+
+## Bundled assets vs. user data
+
+- **Skill-owned bundled assets** (`references/`, `scripts/`, `templates/`, read-only `data/`) live inside the skill directory. Reference them by relative path in prose and resolve them from the script's own location in code — never hardcode personal or absolute paths (`/home/<user>/...`, hardcoded usernames):
 
 ```python
-SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_GLOBS = [os.path.join(SKILL_DIR, "data", "*.jsonl")]
-CONFIG_FILE = os.path.join(SKILL_DIR, "references", "config.txt")
+from pathlib import Path
+
+SKILL_DIR = Path(__file__).resolve().parent.parent
+CONFIG_FILE = SKILL_DIR / "references" / "config.txt"
 ```
 
-Error messages for missing bundled files name the relative path (e.g., `references/config.txt (relative to the skill)`), never a resolved personal home path.
+- Error messages for missing bundled files name the relative path (e.g. `references/config.txt (relative to the skill)`), never a resolved personal home path.
+- **User-generated data, config, and caches** (saved outputs, logs, `.env`, downloaded caches) live under the user's home/XDG directories (`$XDG_DATA_HOME`, `$XDG_CONFIG_HOME`, `$XDG_CACHE_HOME`, or `Path.home()` in Python) — **never** inside the skill directory, because plugin installs and upgrades overwrite skill directories.
 
-## Bundled binary dependencies
+## Bundled scripts
 
-- Check what upstream actually publishes before promising verification: if a release ships no checksum file, signature, or attestation, never present a plain TLS download as verified. Instead, pin SHA-256 digests in a local checksums file whose header records provenance (release URL, source commit, date) and the update checklist.
-- Resolution order in code: explicit env override -> `PATH` -> cached pinned binary (digest re-checked on every run) -> download the pinned release asset. Never execute a download whose digest mismatches the pin; refuse and discard it.
-- Pin the tool version in the bootstrap code and bump it together with the checksum file. Never auto-follow "latest".
-- Cache downloaded binaries under `$XDG_CACHE_HOME/<skill>/` — derived, re-downloadable state, never under the skill's `data/`. Document the cache location, safe reset procedure, and env override.
-- Verify any checksum pin against a fresh upstream download before shipping it.
+- Follow the `cli-design` skill for any bundled script: one root `scripts/<skill>.py` with subcommands, Python 3 stdlib by default, self-documenting `--help`, clean `stdout`/`stderr` separation, and offline unit tests.
+- Document invocations portably (e.g. `python3 scripts/<tool>.py ...`, or `<tool> ...` if shimmed on `$PATH`).
 
-## Frontmatter & metadata
+## Harness-neutrality & strict shell hygiene
 
-- Every `SKILL.md` must have YAML frontmatter with `name` matching the skill's folder name (lowercase kebab-case) and a clear, non-empty `description` stating both **what** the skill does and **when** to use it.
-- Keep skill bodies harness-agnostic where possible: describe intent (e.g., "ask the user to confirm") unless the skill is explicitly harness-specific.
-
-## Security & shell hygiene
-
-- Describe credential locations and sensitive paths in prose rather than pasting literal secrets, private keys, or verbatim personal tokens into skill files.
-- Never embed personal tokens or host-specific credentials in skill scripts or references.
-- **Strict shell hygiene:** Avoid `$(...)` command substitutions, heredocs (`<<`), and stdin body flags (passing `-` to `--body-file`) in skill snippets and scripts. Prefer plain single-quoted arguments (`--body '...'`), separate commands, or `--body-file <path>` so strict harness permission parsers do not reject or prompt on commands.
+- Keep skill bodies harness-agnostic where possible: describe intent (e.g. "ask the user to confirm") rather than hardcoding harness-specific tool names unless the skill is explicitly harness-specific.
+- Describe credential locations in prose rather than embedding literal secrets, private keys, or personal tokens in skill files.
+- **Strict shell hygiene:** avoid `$(...)` command substitutions, heredocs (`<<`), and stdin body flags (passing `-` to `--body-file`) in skill snippets and scripts. Prefer plain single-quoted arguments, separate commands, or `--file <path>` / `--body-file <path>` so strict harness permission parsers do not reject or prompt on commands.
 
 ## Verify before finishing
 
-- Search the skill directory for unintended home/system path references (`~/`, `expanduser`, personal usernames) and disallowed shell constructs (`$(...)`, `<<`, stdin body flags) in instructions and code.
-- Run every bundled script end-to-end once to verify relative paths resolve cleanly and tests/self-checks pass.
-- If a script bootstraps an external binary, test its resolution path with the binary absent from `PATH`.
+- Search the skill directory for hardcoded personal paths and disallowed shell constructs (`$(...)`, `<<`, literal `~/` in code blocks, stdin body flags).
+- Run every bundled script end-to-end and confirm its offline unit tests pass.

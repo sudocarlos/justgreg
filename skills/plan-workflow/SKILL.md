@@ -1,6 +1,6 @@
 ---
 name: plan-workflow
-description: End-to-end workflow for non-trivial feature or fix work - plan and get approval, set up a git worktree, open a GitHub issue and draft PR, implement, review, and merge. Use when starting a new feature, bug fix, or refactor that will produce a pull request.
+description: End-to-end workflow for non-trivial feature, bug fix, or refactor work - plan and get approval, set up a git worktree, open a GitHub issue and draft PR, implement, review, and merge. Default for all non-trivial code changes unless the user explicitly asks to work directly on the default branch (including when a review or design discussion shifts into implementation).
 ---
 
 # Plan Workflow

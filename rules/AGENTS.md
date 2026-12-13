@@ -42,7 +42,7 @@ Load the matching skill when the task starts; do not wait to be asked.
 - Building a clickable CRUD prototype with zero build step - `rapid-prototype`
 - Designing new product flows, layouts, or UX overhauls - `ui-design`
 - Exploratory browser QA of a running web app - `webapp-qa`
-- Feature or fix work that ends in a PR - `plan-workflow` (plan, issue, worktree, implement, review, merge)
+- Non-trivial feature, fix, or refactor work (default unless the user asks to work directly on the default branch, including when a review or discussion shifts into implementation) - `plan-workflow` (plan, issue, worktree, implement, review, merge)
 - Implementing an approved plan in an isolated subagent - `implement`
 - Any commit, amend, or squash merge - `conventional-commits`
 - Reviewing a PR or branch diff - `code-review`
@@ -51,5 +51,6 @@ Load the matching skill when the task starts; do not wait to be asked.
 - Creating, editing, or deploying GitHub Pages sites and docs - `github-pages`
 - Writing or updating per-feature specs and behavioral tests - `spec-docs`
 - Searching existing open-source projects before building - `gitscout`
+- Designing, building, or refactoring Python/shell CLIs or skill scripts - `cli-design`
 - Creating or editing skills - `skill-authoring`
 - Switching harnesses mid-task (e.g. hitting token limits) - `handoff`
