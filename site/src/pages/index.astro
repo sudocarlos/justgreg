@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
+import { Icon } from '@astrojs/starlight/components';
 import logoImg from '../assets/logo.png';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 const skillGroups = [
 	{
@@ -146,13 +148,21 @@ const harnessEntries = Object.entries(harnesses);
 				</a>
 
 				<nav class="topnav" aria-label="Primary">
-					<a href="/getting-started/install/">Install</a>
-					<a href="/getting-started/first-prompts/">Docs</a>
+					<a href="#install">Install</a>
 					<a href="#skills">Skills</a>
-					<a href="https://github.com/sudocarlos/justgreg" rel="noopener noreferrer">GitHub ↗</a>
-					<button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle color theme">
-						<span id="theme-label">Dark</span>
-					</button>
+					<a href="/getting-started/first-prompts/">Docs</a>
+					<div class="nav-actions">
+						<a
+							href="https://github.com/sudocarlos/justgreg"
+							class="icon-link"
+							aria-label="GitHub"
+							title="GitHub"
+							rel="noopener noreferrer"
+						>
+							<Icon name="github" class="nav-icon" />
+						</a>
+						<ThemeToggle />
+					</div>
 				</nav>
 			</div>
 		</header>
@@ -235,7 +245,7 @@ const harnessEntries = Object.entries(harnesses);
 			</section>
 
 			<!-- Quick Install Strip -->
-			<section class="install-strip" aria-labelledby="install-heading">
+			<section id="install" class="install-strip" aria-labelledby="install-heading">
 				<div class="install-head">
 					<div>
 						<h2 id="install-heading">One skill folder. Four harnesses.</h2>
@@ -384,11 +394,6 @@ const harnessEntries = Object.entries(harnesses);
 				}
 			}
 
-			function syncThemeLabel() {
-				const isDark = document.documentElement.dataset.theme === 'dark';
-				document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
-			}
-
 			document.querySelectorAll('.prompt-btn').forEach((btn) => {
 				btn.addEventListener('click', () => renderSim(btn.dataset.sim));
 			});
@@ -440,18 +445,8 @@ const harnessEntries = Object.entries(harnesses);
 				}, 1300);
 			});
 
-			document.getElementById('theme-toggle').addEventListener('click', () => {
-				const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-				document.documentElement.dataset.theme = next;
-				try {
-					localStorage.setItem('starlight-theme', next);
-				} catch {}
-				syncThemeLabel();
-			});
-
 			renderSim('proto');
 			renderHarness('agy');
-			syncThemeLabel();
 		</script>
 
 		<style>
@@ -579,23 +574,34 @@ const harnessEntries = Object.entries(harnesses);
 				color: var(--text);
 			}
 
-			.theme-btn {
-				min-height: 2rem;
-				padding: 0.25rem 0.65rem;
-				border-radius: 6px;
-				border: 1px solid var(--border);
-				background: var(--surface);
-				color: var(--text);
-				font-size: 0.8125rem;
-				font-weight: 500;
-				cursor: pointer;
+			.nav-actions {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.25rem;
 			}
 
-			.theme-btn:hover {
-				border-color: var(--border-strong);
+			.icon-link {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 2rem;
+				height: 2rem;
+				border-radius: 6px;
+				transition: color 0.15s ease;
+			}
+
+			.icon-link :global(.nav-icon) {
+				width: 1.125rem;
+				height: 1.125rem;
+				display: block;
 			}
 
 			/* Main rhythm */
+			#install,
+			#skills {
+				scroll-margin-top: 4.5rem;
+			}
+
 			.main-stack {
 				padding-top: 2.75rem;
 				padding-bottom: 4.5rem;

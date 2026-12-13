@@ -19,8 +19,47 @@
 	filter: invert(1);
 }
 
+.site-title {
+	gap: 0.6rem;
+	font-size: 1rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--sl-color-white);
+}
+
 .site-title img {
-	height: 1.75rem;
+	height: 1.85rem;
 	width: auto;
 	object-fit: contain;
+}
+
+/* Match the landing page's borderless, divider-free GitHub + theme icon corner */
+.social-icons::after {
+	display: none;
+}
+
+.right-group {
+	gap: 0.25rem;
+}
+
+.social-icons a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	margin: 0;
+	border-radius: 6px;
+	color: var(--sl-color-text);
+	transition: color 0.15s ease;
+}
+
+.social-icons a:hover {
+	color: var(--sl-color-white);
+}
+
+.social-icons a svg {
+	width: 1.125rem;
+	height: 1.125rem;
 }

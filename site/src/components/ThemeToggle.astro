@@ -1,0 +1,86 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<theme-toggle>
+	<button type="button" class="theme-toggle-btn" aria-label="Toggle color theme">
+		<Icon name="sun" class="theme-icon theme-icon-sun" />
+		<Icon name="moon" class="theme-icon theme-icon-moon" />
+	</button>
+</theme-toggle>
+
+<style>
+	theme-toggle {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.theme-toggle-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		padding: 0;
+		border-radius: 6px;
+		border: none;
+		background: transparent;
+		color: var(--muted, var(--sl-color-text));
+		cursor: pointer;
+		transition: color 0.15s ease;
+	}
+
+	.theme-toggle-btn:hover {
+		color: var(--text, var(--sl-color-white));
+	}
+
+	.theme-toggle-btn:focus-visible {
+		outline: 2px solid var(--accent, var(--sl-color-accent-high));
+		outline-offset: 2px;
+	}
+
+	.theme-toggle-btn :global(.theme-icon) {
+		width: 1.125rem;
+		height: 1.125rem;
+		display: block;
+	}
+
+	:global(:root[data-theme='dark']) .theme-toggle-btn :global(.theme-icon-moon),
+	:global(:root[data-theme='light']) .theme-toggle-btn :global(.theme-icon-sun) {
+		display: none;
+	}
+</style>
+
+<script>
+	const storageKey = 'starlight-theme';
+
+	function syncButtons() {
+		const isDark = document.documentElement.dataset.theme === 'dark';
+		const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+		document.querySelectorAll('theme-toggle button').forEach((btn) => {
+			btn.setAttribute('aria-label', label);
+			btn.setAttribute('title', label);
+		});
+	}
+
+	class ThemeToggle extends HTMLElement {
+		connectedCallback() {
+			const btn = this.querySelector('button');
+			if (!btn || btn.dataset.bound) return;
+			btn.dataset.bound = 'true';
+			syncButtons();
+			btn.addEventListener('click', () => {
+				const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+				document.documentElement.dataset.theme = next;
+				try {
+					localStorage.setItem(storageKey, next);
+				} catch {}
+				syncButtons();
+			});
+		}
+	}
+
+	if (!customElements.get('theme-toggle')) {
+		customElements.define('theme-toggle', ThemeToggle);
+	}
+</script>
