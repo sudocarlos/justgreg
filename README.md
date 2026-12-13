@@ -33,7 +33,7 @@ Once justgreg is installed, you don't need to memorize slash commands. Just desc
 |-------|--------------|
 | `rapid-prototype` | Clickable, CRUD-backed web prototypes with zero build step (`json-server` v1 + Basecoat v1 + Alpine.js v3). |
 | `ui-design` | Surface-first UI/UX design, layout options, and an anti-AI-slop self-audit. Hands off to `rapid-prototype` when live CRUD data is needed. |
-| `dogfood` | Exploratory browser QA to catch broken flows, console errors, and mobile (`360px`) layout bugs with screenshots. |
+| `webapp-qa` | Exploratory browser QA to catch broken flows, console errors, and mobile (`360px`) layout bugs with screenshots. |
 
 ### Research, Planning & Building
 | Skill | What it does |

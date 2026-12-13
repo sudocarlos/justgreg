@@ -41,7 +41,7 @@ Load the matching skill when the task starts; do not wait to be asked.
 
 - Building a clickable CRUD prototype with zero build step - `rapid-prototype`
 - Designing new product flows, layouts, or UX overhauls - `ui-design`
-- Exploratory browser QA of a running web app - `dogfood`
+- Exploratory browser QA of a running web app - `webapp-qa`
 - Feature or fix work that ends in a PR - `plan-workflow` (plan, issue, worktree, implement, review, merge)
 - Implementing an approved plan in an isolated subagent - `implement`
 - Any commit, amend, or squash merge - `conventional-commits`

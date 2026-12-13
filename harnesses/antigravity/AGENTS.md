@@ -5,4 +5,4 @@
 - **Progress & status:** Track multi-step execution with `update_steps` and phase transitions with `update_focus`. Do not use `manage_task` as a checklist (it only manages background shell processes).
 - **Structured choices & model tier:** Use `ask_question` (for example, confirming `inherit` / `pro` / `flash` / `flash_lite` in the `implement` skill).
 - **Subagents:** Call `invoke_subagent` with `TypeName: "implementer"` and the confirmed `Model` tier; never change the parent session's model.
-- **Browser QA & live web:** Delegate live web navigation and `dogfood` QA to the built-in `browser` subagent via `invoke_subagent` (`TypeName: "browser"`, `Model: "flash"` by default). Verify every reported URL, outcome, and screenshot path against `BROWSER_HOST_FACTS` before citing it.
+- **Browser QA & live web:** Delegate live web navigation and `webapp-qa` runs to the built-in `browser` subagent via `invoke_subagent` (`TypeName: "browser"`, `Model: "flash"` by default). Verify every reported URL, outcome, and screenshot path against `BROWSER_HOST_FACTS` before citing it.

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Renamed the `dogfood` skill to `webapp-qa` (including `templates/qa-report-template.md`, default output directory `./qa-output`, and docs/site links).
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

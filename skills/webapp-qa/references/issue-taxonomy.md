@@ -1,6 +1,6 @@
 # Issue Taxonomy
 
-Use this taxonomy to classify issues found during dogfood QA testing. When an issue spans categories (e.g., an uncaught exception breaking a form), pick the primary user-facing category and the highest applicable severity.
+Use this taxonomy to classify issues found during web app QA testing. When an issue spans categories (e.g., an uncaught exception breaking a form), pick the primary user-facing category and the highest applicable severity.
 
 ## Severity
 

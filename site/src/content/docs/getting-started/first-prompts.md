@@ -9,7 +9,7 @@ Once `justgreg` is installed, you do not need to memorize slash commands. Descri
 
 > *"Build a clickable prototype for a personal habit tracker where I can add, edit, and filter habits."*
 
-- **Triggers:** `rapid-prototype` (paired with `ui-design` and `dogfood`)
+- **Triggers:** `rapid-prototype` (paired with `ui-design` and `webapp-qa`)
 - **What happens:** Skips Vite, Webpack, React, and TypeScript build steps; creates `db.json` and `public/index.html` using `json-server` v1, Basecoat v1, and Alpine.js v3; verifies the live app in a browser at desktop and mobile (`360px`) sizes.
 
 ## 2. Check if someone already built it

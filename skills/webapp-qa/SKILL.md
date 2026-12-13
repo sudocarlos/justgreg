@@ -1,10 +1,10 @@
 ---
-name: dogfood
+name: webapp-qa
 description: Systematic exploratory browser QA of web applications to find functional, visual, accessibility, and console bugs with screenshot evidence and structured reports. Use when testing a live web app or admin UI end-to-end.
 license: MIT
 ---
 
-# Dogfood: Exploratory Web App QA
+# Web App QA
 
 *Adapted from Teknium / Hermes Agent `dogfood` skill (MIT).*
 
@@ -19,7 +19,7 @@ Use your harness's native browser automation tool or browser subagent as mapped 
 ## 5-Phase Workflow
 
 ### Phase 1: Plan
-1. Confirm target URL, scope (specific flows or full app), and output directory (default `./dogfood-output` with `screenshots/` and `report.md`).
+1. Confirm target URL, scope (specific flows or full app), and output directory (default `./qa-output` with `screenshots/` and `report.md`).
 2. List the sitemap and core flows to exercise: primary navigation, key CRUD/admin flows, forms (valid, invalid, empty), destructive confirmations, empty states, error/404 handling, and responsive widths (including `360px`).
 
 ### Phase 2: Explore
@@ -43,7 +43,7 @@ For every bug found:
 De-duplicate repeated manifestations of the same root cause, assign final severity/category, and sort Critical -> Low.
 
 ### Phase 5: Report
-Write `{output_dir}/report.md` using `templates/dogfood-report-template.md` (relative to this skill), including:
+Write `{output_dir}/report.md` using `templates/qa-report-template.md` (relative to this skill), including:
 - Executive summary (counts by severity + scope)
 - Per-issue sections with reproduction steps, expected vs. actual, console errors, and markdown screenshot links
 - Summary table and testing notes (what was tested, skipped, or blocked)

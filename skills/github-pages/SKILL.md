@@ -95,4 +95,4 @@ Common pitfalls to check first:
 npm --prefix site run build
 ```
 
-2. Preview locally (`npm --prefix site run preview`) and verify desktop + mobile (`360px`), search, tabs, and zero console errors using `dogfood` (or browser verification). Never claim browser or deploy checks that did not run.
+2. Preview locally (`npm --prefix site run preview`) and verify desktop + mobile (`360px`), search, tabs, and zero console errors using `webapp-qa` (or browser verification). Never claim browser or deploy checks that did not run.

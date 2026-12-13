@@ -5,4 +5,4 @@
 - **Progress:** Track multi-step execution with `todowrite`.
 - **Structured choices & model tier:** Use the `question` tool (for example, selecting the `implementer` model in the `implement` skill; never change the parent session's model).
 - **Subagents:** Invoke the `implementer` subagent (`harnesses/opencode/agents/implementer.md`) via the `task` tool with a self-contained prompt.
-- **Browser QA & live web:** Use a configured browser MCP / Playwright tool for `dogfood` QA and live UI checks. Never claim a flow, console check, or viewport was verified unless actually observed in a real browser.
+- **Browser QA & live web:** Use a configured browser MCP / Playwright tool for `webapp-qa` runs and live UI checks. Never claim a flow, console check, or viewport was verified unless actually observed in a real browser.

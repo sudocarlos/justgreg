@@ -1,4 +1,4 @@
-# Dogfood QA Report
+# Web App QA Report
 
 **Target:** {target_url}
 **Date:** {date}
