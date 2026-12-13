@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-12
+
 ### Added
 - Multi-harness `justgreg` plugin packaging for Antigravity (`.antigravity-plugin/plugin.json`), Claude Code (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`), Codex (`.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`), and OpenCode (`.opencode/plugins/justgreg.js`, `index.js`, `package.json`), published under `justgreg-marketplace` (`https://justgreg.dev`).
 - Harness-neutral core coding and safety rules (`rules/AGENTS.md`) paired with symmetrical per-harness tool-mapping files with explicit two-tier native approval UI (`harnesses/antigravity/AGENTS.md`, `harnesses/claude-code/AGENTS.md`, `harnesses/codex/AGENTS.md`, `harnesses/opencode/AGENTS.md`).
