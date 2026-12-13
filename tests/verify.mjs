@@ -111,12 +111,12 @@ test("SessionStart hook emits Antigravity JSON and Claude Code / Codex hookSpeci
   assert.notEqual(invalid.status, 0, "invalid harness argument must fail");
 });
 
-test("OpenCode V1 and V2 entrypoints load 14 skills and gate composed rule injection on child sessions", async () => {
+test("OpenCode V1 and V2 entrypoints load 15 skills and gate composed rule injection on child sessions", async () => {
   const { default: plugin } = await import("../index.js");
   const { loadSkills, loadRules } = await import("../.opencode/plugins/justgreg.js");
 
   const skills = loadSkills();
-  assert.equal(skills.length, 14, `expected 14 skills, got ${skills.length}`);
+  assert.equal(skills.length, 15, `expected 15 skills, got ${skills.length}`);
   assert.deepEqual(
     skills.map((s) => s.id),
     [...skills.map((s) => s.id)].sort(),
@@ -145,8 +145,8 @@ test("OpenCode V1 and V2 entrypoints load 14 skills and gate composed rule injec
     },
   });
 
-  assert.equal(registeredSkills.length, 14);
-  assert.equal(registeredCommands.length, 14);
+  assert.equal(registeredSkills.length, 15);
+  assert.equal(registeredCommands.length, 15);
   assert.ok(v2Hooks.has("context") && v2Hooks.has("compaction"));
 
   await registeredCommands[0].execute({ sessionID: "root-1" });
@@ -192,7 +192,7 @@ test("OpenCode V1 and V2 entrypoints load 14 skills and gate composed rule injec
   const config = {};
   await v1.config(config);
   assert.equal(config.skills.paths.length, 1);
-  assert.equal(Object.keys(config.command).length, 14);
+  assert.equal(Object.keys(config.command).length, 15);
 
   const v1RootOut = { system: ["base system prompt"] };
   await v1["experimental.chat.system.transform"]({ sessionID: "root-1" }, v1RootOut);
@@ -282,9 +282,9 @@ test("skills and harnesses pass strict shell hygiene with no duplicate skill ove
   assert.equal(pyCheck.status, 0, pyCheck.stderr);
 });
 
-test("gitscout.py offline unit checks cover scoring, input validation, and --ref behavior", () => {
+test("gitscout.py offline unit checks cover scoring, CLI flags, normalization, JSON output, and error semantics", () => {
   const pyUnitScript = `
-import contextlib, io, sys
+import contextlib, datetime, io, json, sys
 sys.path.insert(0, sys.argv[1])
 import gitscout
 
@@ -292,17 +292,49 @@ assert gitscout.forge_score(0, 0, 0) == 0.0
 assert gitscout.forge_score(2, 99, 9) == 25.0
 assert gitscout.forge_score(1, -5, -10) == 10.0
 
-for bad_argv in (["search", "   "], ["search", ""], ["search", "python", "--limit", "0"]):
+fixed_today = datetime.date(2026, 12, 13)
+assert gitscout.forge_score(1, 0, 0, updated="2026-10-01", today=fixed_today) == 12.0
+assert gitscout.forge_score(1, 0, 0, updated="2026-01-15", today=fixed_today) == 11.0
+assert gitscout.forge_score(1, 0, 0, updated="2025-06-01", today=fixed_today) == 10.0
+assert gitscout.forge_score(1, 0, 0, updated="2023-08-25", today=fixed_today) == 8.0
+assert gitscout.forge_score(1, 0, 0, updated="2026-10-01", archived=True, today=fixed_today) == 7.0
+assert gitscout.forge_score(1, 0, 0, updated="not-a-date", today=fixed_today) == 10.0
+
+assert gitscout.normalize_repo("octocat/hello-world") == "octocat/hello-world"
+assert gitscout.normalize_repo("https://github.com/octocat/hello-world/") == "octocat/hello-world"
+assert gitscout.normalize_repo("https://github.com/octocat/hello-world.git") == "octocat/hello-world"
+assert gitscout.normalize_repo("github.com/Octocat/Hello-World") == "Octocat/Hello-World"
+
+out = io.StringIO()
+try:
+    with contextlib.redirect_stdout(out):
+        gitscout.main(["--version"])
+    raise AssertionError("expected SystemExit for --version")
+except SystemExit as exc:
+    assert exc.code == 0
+    assert out.getvalue().strip() == f"gitscout {gitscout.VERSION}"
+
+for help_argv in (["--help"], ["search", "--help"], ["peek", "--help"], ["tree", "--help"]):
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            gitscout.main(help_argv)
+        raise AssertionError(f"expected SystemExit for {help_argv}")
+    except SystemExit as exc:
+        assert exc.code == 0
+        assert "Examples:" in out.getvalue(), f"missing Examples in {help_argv}"
+
+for bad_argv in (["search", "   "], ["search", ""], ["search", "python", "-n", "0"], ["peek", "octocat/hello-world", "README.md", "--max", "0"], ["tree", "octocat/hello-world", "--max", "0"]):
     err = io.StringIO()
     try:
         with contextlib.redirect_stderr(err):
             gitscout.main(bad_argv)
         raise AssertionError(f"expected SystemExit for {bad_argv}")
     except SystemExit as exc:
-        assert exc.code != 0, f"expected non-zero exit for {bad_argv}"
+        assert exc.code == 2, f"expected exit 2 for {bad_argv}, got {exc.code}"
         assert err.getvalue().strip(), f"expected stderr message for {bad_argv}"
 
-for bad_repo in ("", "noslash", "owner/", "/name", "a/b/c", "bad repo/name", "owner/name\\t"):
+for bad_repo in ("", "noslash", "owner/", "/name", "a/b/c", "bad repo/name", "owner/name\\t", "https://gitlab.com/a/b", "https://github.com/a/b/tree/main"):
     for fn in (
         lambda r=bad_repo: gitscout.cmd_peek(r, ["README.md"], ref="main"),
         lambda r=bad_repo: gitscout.cmd_tree(r, ref="main"),
@@ -313,7 +345,7 @@ for bad_repo in ("", "noslash", "owner/", "/name", "a/b/c", "bad repo/name", "ow
                 fn()
             raise AssertionError(f"expected SystemExit for repo {bad_repo!r}")
         except SystemExit as exc:
-            assert exc.code != 0
+            assert exc.code == 2, f"expected exit 2 for {bad_repo!r}, got {exc.code}"
             assert err.getvalue().strip()
 
 def forbid_resolve(_repo):
@@ -330,22 +362,78 @@ try:
         return b"hello world\\n"
     def fake_github_json(path, timeout=20):
         seen_urls.append(path)
-        return {"tree": [{"type": "blob", "size": 12, "path": "README.md"}], "truncated": False}, None
+        return {"tree": [{"type": "blob", "size": 12, "path": "README.md"}, {"type": "blob", "size": 5, "path": "a.txt"}], "truncated": False}, None
     gitscout.http_get = fake_http_get
     gitscout.github_json = fake_github_json
 
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        gitscout.cmd_peek("octocat/hello-world", ["README.md"], ref="feat/a#1")
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        gitscout.cmd_peek("https://github.com/octocat/hello-world.git", ["README.md"], ref="feat/a#1", max_chars=5)
     assert seen_urls[-1] == "https://raw.githubusercontent.com/octocat/hello-world/feat/a%231/README.md"
     assert "https://github.com/octocat/hello-world" in out.getvalue()
+    assert "truncated" in err.getvalue()
+    assert "truncated" not in out.getvalue()
 
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        gitscout.cmd_tree("octocat/hello-world", ref="feat/a#1")
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        gitscout.main(["--debug", "peek", "https://github.com/octocat/hello-world", "README.md", "--ref", "main", "--json"])
+    assert gitscout.DEBUG is True
+    peek_json = json.loads(out.getvalue())
+    assert peek_json["repo"] == "octocat/hello-world"
+    assert peek_json["files"][0]["content"] == "hello world\\n"
+
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        gitscout.cmd_tree("octocat/hello-world", ref="feat/a#1", max_entries=1)
     assert seen_urls[-1] == "/repos/octocat/hello-world/git/trees/feat/a%231?recursive=1"
     assert "octocat/hello-world@feat/a#1" in out.getvalue()
+    assert "showing 1 of 2" in err.getvalue()
+    assert "showing 1 of 2" not in out.getvalue()
+
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        gitscout.main(["tree", "https://github.com/octocat/hello-world", "--ref", "main", "--max", "1", "--json"])
+    assert gitscout.DEBUG is False
+    tree_json = json.loads(out.getvalue())
+    assert tree_json["repo"] == "octocat/hello-world"
+    assert tree_json["total"] == 2
+    assert len(tree_json["entries"]) == 1
+    assert "showing 1 of 2" in err.getvalue()
+
+    # Network/API failures must exit 1 (not 2) across tree, peek, and search
+    gitscout.github_json = lambda path, timeout=20: (None, "HTTP 503")
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err):
+            gitscout.cmd_tree("octocat/hello-world", ref="main")
+        raise AssertionError("expected SystemExit on tree API failure")
+    except SystemExit as exc:
+        assert exc.code == 1, f"expected exit 1 on tree API failure, got {exc.code}"
+        assert "HTTP 503" in err.getvalue()
+
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err):
+            gitscout.main(["search", "alpine", "--github-only"])
+        raise AssertionError("expected SystemExit when all requested search forges fail")
+    except SystemExit as exc:
+        assert exc.code == 1, f"expected exit 1 when search fails, got {exc.code}"
+        assert "HTTP 503" in err.getvalue()
+
+    def failing_http_get(url, timeout=20, headers=None):
+        raise OSError("network down")
+    gitscout.http_get = failing_http_get
+    out, err = io.StringIO(), io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            gitscout.cmd_peek("octocat/hello-world", ["README.md"], ref="main", as_json=True)
+        raise AssertionError("expected SystemExit when all peek paths fail")
+    except SystemExit as exc:
+        assert exc.code == 1, f"expected exit 1 when all peek paths fail, got {exc.code}"
+        assert json.loads(out.getvalue())["files"][0]["error"] == "OSError"
+        assert "fetch failed" in err.getvalue()
 finally:
+    gitscout.DEBUG = False
     gitscout.resolve_repo = orig_resolve
     gitscout.http_get = orig_http_get
     gitscout.github_json = orig_github_json

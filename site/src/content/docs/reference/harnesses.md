@@ -1,9 +1,9 @@
 ---
 title: Supported Harnesses
-description: How justgreg maps one set of 14 skills onto native tools across Antigravity, Claude Code, Codex, and OpenCode.
+description: How justgreg maps one set of 15 skills onto native tools across Antigravity, Claude Code, Codex, and OpenCode.
 ---
 
-`justgreg` keeps all 14 `skills/<name>/SKILL.md` files and `rules/AGENTS.md` 100% harness-neutral. Each harness gets a small, symmetrical tool-mapping file under `harnesses/<harness>/AGENTS.md` so approval prompts, subagents, and browser checks always use native capabilities.
+`justgreg` keeps all 15 `skills/<name>/SKILL.md` files and `rules/AGENTS.md` 100% harness-neutral. Each harness gets a small, symmetrical tool-mapping file under `harnesses/<harness>/AGENTS.md` so approval prompts, subagents, and browser checks always use native capabilities.
 
 ## Capability matrix
 
@@ -27,4 +27,4 @@ Maintainers can run the bundled automated verification suite from the repository
 node --test tests/verify.mjs
 ```
 
-It validates every JSON manifest, `SessionStart` hook output for Antigravity, Claude Code, and Codex, OpenCode V1/V2 skill loading and child-session rule gating, `AGENTS.md` parity, and strict shell hygiene across all 14 skills.
+It validates every JSON manifest, `SessionStart` hook output for Antigravity, Claude Code, and Codex, OpenCode V1/V2 skill loading and child-session rule gating, `AGENTS.md` parity, and strict shell hygiene across all 15 skills.

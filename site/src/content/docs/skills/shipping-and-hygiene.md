@@ -34,4 +34,4 @@ Creates, edits, and deploys GitHub Pages sites and project documentation using *
 
 ## skill-authoring
 
-Standing conventions for adding your own skills to `justgreg` or another repo: valid kebab-case frontmatter, self-contained relative paths (`references/`, `scripts/`, `templates/`), pinned checksums for any binary dependencies, strict shell hygiene (no `$(...)`, heredocs, or home paths), and end-to-end verification before shipping.
+Standing conventions for adding portable, multi-harness skills to `justgreg` or another repo: valid kebab-case frontmatter with clear trigger descriptions, progressive disclosure, bundled-assets (`references/`, `scripts/`, `templates/`) vs. user-home/XDG data boundaries, strict shell hygiene (no `$(...)`, heredocs, or personal paths), `cli-design` alignment for bundled scripts, and end-to-end verification before shipping.

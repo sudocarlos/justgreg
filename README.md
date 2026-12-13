@@ -6,7 +6,7 @@
 
 A lightweight, multi-harness starter plugin for **non-developers and builders** who want to vibe-code real tools without drowning in build steps, broken UIs, or messy git habits.
 
-justgreg bundles 14 practical skills, core safety rules (`rules/AGENTS.md`), and an `implementer` subagent — packaged for **Antigravity**, **Claude Code**, **Codex**, and **OpenCode**. Visit [justgreg.dev](https://justgreg.dev).
+justgreg bundles 15 practical skills, core safety rules (`rules/AGENTS.md`), and an `implementer` subagent — packaged for **Antigravity**, **Claude Code**, **Codex**, and **OpenCode**. Visit [justgreg.dev](https://justgreg.dev).
 
 ---
 
@@ -39,6 +39,7 @@ Once justgreg is installed, you don't need to memorize slash commands. Just desc
 | Skill | What it does |
 |-------|--------------|
 | `gitscout` | Stdlib-only GitHub + GitLab scout (`search`, `peek`, `tree`) to find existing open-source tools before building from scratch. |
+| `cli-design` | Human- and agent-ergonomic conventions for Python/shell CLIs and skill scripts (subcommands, standard flags, `--help` examples, streams, exit codes, XDG state, offline tests). |
 | `plan-workflow` | Plan & get approval -> GitHub issue & draft PR -> git worktree -> implement -> review -> CI checks -> merge. |
 | `implement` | Confirm model tier with the user, then execute an approved plan in an isolated `implementer` subagent. |
 | `spec-docs` | Write and update per-feature behavioral specs and tests. |
@@ -52,13 +53,13 @@ Once justgreg is installed, you don't need to memorize slash commands. Just desc
 | `contributing-doc` | Write or update a repo's `CONTRIBUTING.md`. |
 | `github-release` | Tag, draft release notes, and publish GitHub releases. |
 | `github-pages` | Create, edit, and deploy GitHub Pages sites and project docs with Astro Starlight. |
-| `skill-authoring` | Conventions for adding your own self-contained skills later. |
+| `skill-authoring` | Conventions for adding portable, multi-harness skills (triggerable frontmatter, progressive disclosure, bundled-vs-user data split, shell hygiene). |
 
 ---
 
 ## Install
 
-justgreg ships one platform-neutral `skills/` folder (all 14 skills), vendored per-harness `AGENTS.md` rules with native approval UI and tool mappings, and native `implementer` subagent definitions — no manual skill overlay copying required.
+justgreg ships one platform-neutral `skills/` folder (all 15 skills), vendored per-harness `AGENTS.md` rules with native approval UI and tool mappings, and native `implementer` subagent definitions — no manual skill overlay copying required.
 
 ### Antigravity
 Install directly from GitHub:
@@ -85,7 +86,7 @@ Install directly via Claude Code's plugin marketplace (two prompts):
 /plugin install justgreg@justgreg-marketplace
 ```
 
-The Claude Code plugin auto-loads all 14 skills, registers `harnesses/claude-code/agents/implementer.md`, and injects `rules/AGENTS.md` + `harnesses/claude-code/AGENTS.md` (`AskUserQuestion`, `EnterPlanMode`/`ExitPlanMode`, `Agent`) on top-level `SessionStart`.
+The Claude Code plugin auto-loads all 15 skills, registers `harnesses/claude-code/agents/implementer.md`, and injects `rules/AGENTS.md` + `harnesses/claude-code/AGENTS.md` (`AskUserQuestion`, `EnterPlanMode`/`ExitPlanMode`, `Agent`) on top-level `SessionStart`.
 
 ### Codex
 Register the marketplace, then install the plugin (`<plugin>@<marketplace>`):
@@ -95,10 +96,10 @@ codex plugin marketplace add sudocarlos/justgreg
 codex plugin add justgreg@justgreg-marketplace
 ```
 
-You can also launch `codex`, run `/plugins`, find the **justgreg** marketplace, and select **Install**. The Codex plugin auto-loads all 14 skills and injects `rules/AGENTS.md` + `harnesses/codex/AGENTS.md` (`update_plan`, `spawn_agent`) via `SessionStart` hook. To also register the custom `implementer` agent type in Codex, copy `harnesses/codex/agents/implementer.toml` to `~/.codex/agents/implementer.toml`.
+You can also launch `codex`, run `/plugins`, find the **justgreg** marketplace, and select **Install**. The Codex plugin auto-loads all 15 skills and injects `rules/AGENTS.md` + `harnesses/codex/AGENTS.md` (`update_plan`, `spawn_agent`) via `SessionStart` hook. To also register the custom `implementer` agent type in Codex, copy `harnesses/codex/agents/implementer.toml` to `~/.codex/agents/implementer.toml`.
 
 ### OpenCode
-Add justgreg to your `opencode.json` (auto-loads all 14 skills and injects `rules/AGENTS.md` + `harnesses/opencode/AGENTS.md` on top-level sessions):
+Add justgreg to your `opencode.json` (auto-loads all 15 skills and injects `rules/AGENTS.md` + `harnesses/opencode/AGENTS.md` on top-level sessions):
 
 - **OpenCode V1:**
   ```json
