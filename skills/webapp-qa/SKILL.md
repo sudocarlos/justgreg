@@ -1,16 +1,12 @@
 ---
 name: webapp-qa
-description: Systematic exploratory browser QA of web applications to find functional, visual, accessibility, and console bugs with screenshot evidence and structured reports. Use when testing a live web app or admin UI end-to-end.
+description: Systematic exploratory browser QA of web applications to find functional, visual, accessibility, and console bugs with screenshot evidence and structured reports. Use when testing a live web app or admin UI end-to-end. Do not use for unit/API-only tests or static diff reviews without a running app.
 license: MIT
 ---
 
 # Web App QA
 
 *Adapted from Teknium / Hermes Agent `dogfood` skill (MIT).*
-
-## When to use
-
-Load when verifying a running web app or admin UI end-to-end (after major implementation or UX rework) to uncover broken flows, JS console errors, layout/responsive regressions, and accessibility issues.
 
 ## Browser tooling
 
@@ -43,12 +39,8 @@ For every bug found:
 De-duplicate repeated manifestations of the same root cause, assign final severity/category, and sort Critical -> Low.
 
 ### Phase 5: Report
-Write `{output_dir}/report.md` using `templates/qa-report-template.md` (relative to this skill), including:
-- Executive summary (counts by severity + scope)
-- Per-issue sections with reproduction steps, expected vs. actual, console errors, and markdown screenshot links
-- Summary table and testing notes (what was tested, skipped, or blocked)
+Write `{output_dir}/report.md` using `templates/qa-report-template.md` (relative to this skill).
 
 ## Guardrails
 
-- Never claim a flow, console check, or viewport was verified unless actually observed in the browser.
 - Avoid destructive actions against production data unless using a disposable test instance or explicit user approval.

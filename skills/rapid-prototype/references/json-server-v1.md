@@ -7,7 +7,7 @@ Distilled from: https://github.com/typicode/json-server/blob/main/README.md (v1,
 ## Starting the Server & Static Files
 
 ```bash
-npx json-server db.json
+npx --yes json-server db.json
 ```
 
 - Listens on `http://localhost:3000` by default (`--port 3001` to override).

@@ -12,13 +12,8 @@ description: >-
 # Rapid Prototype (json-server v1 + Basecoat v1 + Alpine.js v3)
 
 Build working, CRUD-backed web prototypes with zero npm build tools (no Vite,
-Webpack, React, or TypeScript).
-
-## Decision Tree
-
-- Needs persistent CRUD, filtering, sorting, or realistic API calls → use this stack (`json-server` v1 + Basecoat v1 + Alpine.js v3).
-- Needs only static layout or tiny client-only state with no REST API → use a single `index.html` with `localStorage` instead.
-- Existing React/Next.js/Vue/Svelte repo or production backend/auth requirement → stop; do not use this skill.
+Webpack, React, or TypeScript). For static layouts or single-file mocks with no
+REST API, hand off to `ui-design` instead.
 
 ## Standard Project Layout
 
@@ -32,42 +27,12 @@ Keep prototypes to 2–3 files:
     └── app.js          # Optional: add only when Alpine.data() logic grows large
 ```
 
-## Exact CDN Boilerplate (`public/index.html`)
+## Starter Boilerplate (`public/index.html`)
 
-Load Tailwind Play CDN **after** Basecoat CSS and map Basecoat's CSS variables
-so utility classes (`bg-primary`, `text-muted-foreground`, borders) work:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Prototype</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    @theme inline {
-      --color-background: var(--background);
-      --color-foreground: var(--foreground);
-      --color-primary: var(--primary);
-      --color-primary-foreground: var(--primary-foreground);
-      --color-muted: var(--muted);
-      --color-muted-foreground: var(--muted-foreground);
-      --color-accent: var(--accent);
-      --color-accent-foreground: var(--accent-foreground);
-      --color-destructive: var(--destructive);
-      --color-border: var(--border);
-    }
-    @layer base {
-      *, ::before, ::after { border-color: var(--border); }
-    }
-  </style>
-  <script defer src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/all.min.js"></script>
-  <!-- Optional: load ./app.js (with defer) before Alpine when using Alpine.data() -->
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
-</head>
-```
+Start from [templates/index.html](./templates/index.html) (relative to this
+skill). Keep Tailwind Play CDN **after** Basecoat CSS with the `@theme inline`
+variable mapping so utility classes (`bg-primary`, `text-muted-foreground`,
+borders) resolve to Basecoat tokens.
 
 ## UI & Data Rules
 
@@ -123,15 +88,15 @@ newly added DOM nodes. Apply these rules when mixing Alpine.js with Basecoat:
 ## Run & Verify Workflow
 
 1. Write `db.json` and `public/index.html` (plus `public/app.js` if needed).
-2. Start the server from the project root (confirm with the user before first-time package download per `rules/AGENTS.md`, then pass `--yes` so non-interactive agent terminals do not hang on `Ok to proceed? (y)`):
+2. Start the server from the project root (pass `--yes` so non-interactive agent terminals do not hang on `Ok to proceed? (y)`):
    ```bash
    npx --yes json-server db.json
    ```
    `json-server` v1 serves both the REST API and `./public` at
    `http://localhost:3000` (use `--port <port>` if 3000 is busy). Do **not**
    pass v0 flags (`--watch`, `--delay`).
-3. Verify the API with `curl` (`GET`, `POST`, `PATCH`/`DELETE`) and open
-   `http://localhost:3000` in the browser to confirm:
+3. Verify `http://localhost:3000` in the browser (or via `webapp-qa` for full
+   end-to-end checks) to confirm:
    - Initial records load from `db.json`.
    - Create, update, and delete persist across a full page reload.
    - Interactive Basecoat components (e.g., `<dialog class="dialog">`,

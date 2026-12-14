@@ -1,6 +1,6 @@
 ---
 name: gitscout
-description: Scout GitHub and GitLab for existing open-source code, tools, and conventions before building anything from scratch. Use before designing a new feature, skill, module, or standard.
+description: Scout GitHub and GitLab for existing open-source code, tools, and conventions before building anything from scratch. Use before designing a new feature, skill, module, or standard; skip for trivial local helpers or edits to existing codebase files.
 ---
 
 # gitscout — scout existing code & conventions before building
@@ -14,26 +14,12 @@ One stdlib-only command that answers "has someone already built this, and how is
 
 ## Commands
 
+Run `python3 scripts/gitscout.py --help` (or `<subcmd> --help`) for all flags (`--github-only`, `--gitlab-only`, `--no-gitlab`, `--ref`, `--max`, `--json`, `--debug`, `--version`). Common invocations:
+
 ```bash
-# full sweep: GitHub + GitLab
-python3 scripts/gitscout.py search "alpine dashboard" -n 5
-
-# single-forge sweeps
-python3 scripts/gitscout.py search "markdown parser" --github-only
-python3 scripts/gitscout.py search "container scanner" --gitlab-only
-python3 scripts/gitscout.py search "json server" --no-gitlab
-
-# read a few GitHub files via unauthenticated REST/raw API — no clone (accepts owner/repo or GitHub URL)
+python3 scripts/gitscout.py search 'alpine dashboard' -n 5
 python3 scripts/gitscout.py peek owner/repo README.md src/config.py --max 16000
-python3 scripts/gitscout.py peek https://github.com/owner/repo docs/STANDARDS.md --ref develop
-
-# list a GitHub repo's file tree
 python3 scripts/gitscout.py tree owner/repo
-
-# machine-readable JSON output (supported on search, peek, and tree), version, and debug logs
-python3 scripts/gitscout.py search "sqlite backup" --json
-python3 scripts/gitscout.py --version
-python3 scripts/gitscout.py search "sqlite backup" --debug
 ```
 
 ## Decision & fairness rules

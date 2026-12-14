@@ -14,36 +14,28 @@ Format: `<type>[scope]: <description>` in imperative mood.
 - **Breaking**: append `!` after the type and add a `BREAKING CHANGE:` footer
 - **Atomic**: one logical change per commit; squash fixups with `git rebase -i` before opening a PR
 
-Every commit must build and pass tests.
-
 ## Regular commit body
 
 Single motivation sentence, then a bulleted summary:
 
 ```
-feat(webui): configurable per-relay icon
+feat(auth): support API token expiration
 
-Add a user-configurable icon to each relay for visual identification in the
-dashboard.
+Allow callers to set an optional expiry on generated API tokens.
 
-- add IconURL to ServeRelay with ValidateIconURL scheme allow-list + data cap
-- plumb icon_url through HTTPS multipart and TCP/funnel JSON handlers (400 on bad)
-- add RelayIcon component: <img> with fallback glyph + corner status dot in cards
-- modal icon field with preview, favicon auto-suggest on blur, Use/Clear controls
-- cover with Go unit/handler tests, pytest round-trip, openapi.yaml + CHANGELOG
+- add optional expires_at column and validation in token creation
+- reject expired tokens with 401 in auth middleware
+- add unit and integration tests for expired and non-expiring tokens
 ```
 
 ## Squash merges
 
-A squash merge needs an explicit conventional-commit subject and a body of up to 5 bullets summarizing the change. Never accept the default `Merge branch '...' into 'main'`, and never rely on the PR title or description — pass both flags.
-
-Where `main` is protected, a post-merge amend cannot be force-pushed, so get `--subject` and `--body` right the first time.
+A squash merge needs an explicit conventional-commit `--subject` and a `--body` of up to 5 bullets summarizing the change — get both right on the first try because protected `main` cannot be amended. Never accept the default `Merge branch '...' into 'main'`, and never rely on the PR title or description.
 
 ```bash
 gh pr merge 45 --repo owner/repo --squash --delete-branch \
-  --subject "chore: update Tailscale to v1.98.8 and Node to 24.18.0" \
-  --body '- bump TAILSCALE_VERSION to v1.98.8 in Dockerfile
-- bump NODE_VERSION to 24.18.0 in Dockerfile and CI workflows
+  --subject 'chore(deps): bump runtime versions' \
+  --body '- update Node to 24.x in Dockerfile and CI workflows
 - add CHANGELOG entry under [Unreleased]
 
 closes #44

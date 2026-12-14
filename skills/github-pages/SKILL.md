@@ -1,6 +1,6 @@
 ---
 name: github-pages
-description: Create, edit, and deploy GitHub Pages sites and project documentation with Astro Starlight. Use when setting up project docs, landing pages, custom domains, or GitHub Pages deployments.
+description: Create, edit, and deploy GitHub Pages sites and project documentation with Astro Starlight. Use when setting up project docs, landing pages, custom domains, or GitHub Pages deployments. Follow the repo's existing docs framework if already configured unless migrating; do not use for local CRUD prototypes.
 ---
 
 # GitHub Pages (Astro Starlight Default)
@@ -40,38 +40,29 @@ Keep the site in a `site/` subfolder so it does not clutter an app or plugin roo
 
 ## 1. Create a New Site
 
-1. **Confirm dependencies first:** Ask for explicit user approval before running `npm create` or installing Node packages.
-2. **Scaffold Starlight:**
+1. **Scaffold Starlight** (after user approval for new npm dependencies):
 
 ```bash
 npm create astro@latest site -- --template starlight --no-git
 ```
 
-3. **Configure `site` and `base` in `site/astro.config.mjs`:**
+2. **Configure `site` and `base` in `site/astro.config.mjs`:**
    - **Project repo (`https://<user>.github.io/<repo>/`):** set both `site: 'https://<user>.github.io'` and `base: '/<repo>'`.
-   - **User/org root repo (`https://<user>.github.io/`) or custom domain (`site/public/CNAME`):** set `site: 'https://<domain>'` and omit `base` (defaults to `'/'`).
-   - Add sidebar groups in `starlight({ title, sidebar: [...] })` rather than leaving an unorganized flat list.
-4. **Author the default splash landing page (`site/src/content/docs/index.mdx`):**
-   - Use `template: splash` frontmatter with a concise hero (`tagline`, 1–2 primary/secondary `actions`), followed by structured links or a compact directory — avoid generic equal-weight icon-topped feature grids (run the `ui-design` Slop Diagnostic if adding custom layout).
-5. **Wire GitHub Actions deployment:**
-   - Copy `templates/deploy-pages.yml` (relative to this skill directory) to `.github/workflows/deploy-pages.yml`.
-   - Keep `path: site` matching your site folder (change to `.` for a root-level docs repo).
-   - Confirm the trigger branch matches the repo's default branch (`main` vs `master`).
-6. **Enable GitHub Pages in repository settings:**
-   - Direct the user to **Settings -> Pages -> Build and deployment -> Source -> GitHub Actions** (or check current status via `gh api repos/<owner>/<repo>/pages`).
-   - Note that GitHub Pages on **private** repositories requires a GitHub Pro, Team, or Enterprise plan.
-7. **Custom domain (optional):**
-   - Put the bare domain (no `https://`, no trailing slash) in `site/public/CNAME`.
-   - Configure DNS records (`A`/`AAAA` for apex domains or `CNAME` for subdomains) at the DNS provider, then enable **Enforce HTTPS** in repository Pages settings once DNS propagates.
-8. **Trim `README.md`:** Keep a concise pitch, quickstart/install snippet, and prominent link to the live Pages site so docs do not drift across two places.
+   - **User/org root repo or custom domain (`site/public/CNAME`):** set `site: 'https://<domain>'` and omit `base` (defaults to `'/'`).
+   - Group pages in `starlight({ title, sidebar: [...] })` rather than leaving a flat list.
+3. **Author the default splash page (`site/src/content/docs/index.mdx`):** Use `template: splash` with a concise hero (`tagline`, 1–2 `actions`) and structured links — avoid equal-weight icon-topped feature grids (run the `ui-design` Slop Diagnostic if adding custom layout).
+4. **Wire GitHub Actions deployment:** Copy `templates/deploy-pages.yml` (relative to this skill) to `.github/workflows/deploy-pages.yml`, keeping `path: site` (or `.` for a root docs repo) and matching the repo's default branch.
+5. **Enable Pages & optional custom domain:**
+   - Set **Settings -> Pages -> Source -> GitHub Actions** (check status via `gh api repos/<owner>/<repo>/pages`; private repos require GitHub Pro/Team/Enterprise).
+   - For a custom domain, put the bare domain (no `https://`, no trailing slash) in `site/public/CNAME`, point DNS (`A`/`AAAA` or `CNAME`), and enable **Enforce HTTPS**.
+6. **Trim `README.md`:** Keep a short pitch, quickstart/install snippet, and link to the live Pages site so docs do not drift.
 
 ## 2. Edit & Maintain Existing Docs
 
-- **Adding pages:** Create `.md` or `.mdx` files under `site/src/content/docs/` with required `title` and `description` frontmatter, then wire them into `sidebar` in `site/astro.config.mjs` (or use `autogenerate: { directory: '...' }`).
-- **Use Starlight built-ins first:** Reach for built-in components from `@astrojs/starlight/components` (`<Tabs syncKey="...">`, `<TabItem>`, `<Steps>`, `<Aside>`, `<CardGrid>`, `<Card>`, `<FileTree>`) instead of installing extra UI libraries. Use `syncKey` on install/platform tabs so a reader's choice persists across pages.
-- **Upgrading to a custom landing page (Option 2):** When the user wants a custom interactive or editorial homepage, design it with `ui-design`, create `site/src/pages/index.astro`, remove `site/src/content/docs/index.mdx` so routes do not collide, and keep all `/docs/*` pages in Starlight.
-- **Link & asset hygiene:** Verify internal links account for `base` when deployed under `/<repo>/`. Put static files (logos, favicons, `CNAME`) in `site/public/`.
-- **Avoid plugin/package bloat:** If the repo is also distributed as a plugin or package, ensure packaging/test scripts do not accidentally bundle `site/node_modules/` or `site/dist/`.
+- **Adding pages:** Create `.md`/`.mdx` files under `site/src/content/docs/` with `title` and `description` frontmatter and wire them into `sidebar` (or `autogenerate`).
+- **Use Starlight built-ins first:** Prefer `@astrojs/starlight/components` (`<Tabs syncKey="...">`, `<TabItem>`, `<Steps>`, `<Aside>`, `<CardGrid>`, `<Card>`, `<FileTree>`) over extra UI libraries; use `syncKey` on platform tabs so selections persist across pages.
+- **Custom landing page (Option 2):** Design via `ui-design`, create `site/src/pages/index.astro`, remove `site/src/content/docs/index.mdx` to avoid route collisions, and keep `/docs/*` in Starlight.
+- **Link & asset hygiene:** Account for `base` on internal links under `/<repo>/`, and store static files (`CNAME`, favicons, logos) in `site/public/`.
 
 ## 3. Manage & Troubleshoot Deployments
 
@@ -95,4 +86,4 @@ Common pitfalls to check first:
 npm --prefix site run build
 ```
 
-2. Preview locally (`npm --prefix site run preview`) and verify desktop + mobile (`360px`), search, tabs, and zero console errors using `webapp-qa` (or browser verification). Never claim browser or deploy checks that did not run.
+2. Preview locally (`npm --prefix site run preview`) and verify desktop + mobile (`360px`), search, tabs, and zero console errors via `webapp-qa` (or browser verification).
