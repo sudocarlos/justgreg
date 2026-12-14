@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-14
+
+### Added
+- Symmetrical **`Worktrees`** bullet in all 4 `harnesses/*/AGENTS.md` files, preferring each harness's native worktree mechanism (Antigravity subagent `Workspace`, Claude Code `EnterWorktree`/`ExitWorktree`, Codex `create_worktree`, OpenCode `worktree_create`/`worktree_list`/`worktree_remove` + `session.move`) with `git worktree` fallback; `tests/verify.mjs` now asserts the bullet across all harness files.
+
+### Changed
+- Updated `plan-workflow` Step 1 to prefer the active harness's native worktree tool before falling back to `git worktree`.
+- Added a no-nested-worktrees guard in `implement` Step 3 so subagents inherit an existing feature worktree when called from `plan-workflow`.
+
 ## [0.2.3] - 2026-12-13
 
 ### Changed
