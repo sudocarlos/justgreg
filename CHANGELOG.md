@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+### Added
+- Optional **local-branch (no-PR) mode** in `plan-workflow` (selectable per branch even in PR-mode repos, with the repo's default mode read from `CONTRIBUTING.md`): skips GitHub issues/PRs and records *what* and *why* via native `git` commits and squash merges, with explicit user approval still required before merging in both modes.
+- **Project visibility gate** in `rules/AGENTS.md`: defaults to **private** (with **local-only** and **public** as explicit options) before initializing a remote or publishing a new project, and records visibility, default workflow mode, and privacy/CDN preferences in the project's `CONTRIBUTING.md` (`contributing-doc`) so future sessions do not re-ask.
+- **Offline, privacy, and CDN hygiene** across skills: `rapid-prototype` (no-CDN `public/vendor/` mode, pinned CDN + SRI hardening, CSP `<meta>` guidance, `127.0.0.1` binding, synthetic `db.json`), `github-pages` (`ASTRO_TELEMETRY_DISABLED=1` in `deploy-pages.yml` and scaffolding, public-exposure warning, self-hosted/system fonts & no trackers), `webapp-qa` (gitignored `qa-output/`, synthetic inputs, PII/token redaction), `code-review` (privacy/telemetry/CDN/secret-leak checks), `cli-design` (`--debug` secret redaction, no phone-home), `github-release` (local annotated-tag fallback), `spec-docs` (offline-by-default tests), `ui-design` (system/local fonts, inline SVGs, synthetic copy), `gitscout` (generic query hygiene & offline skip), and `handoff` (keep local paths out of public PR comments).
+
+### Changed
+- Broadened the merge hard rule in `rules/AGENTS.md` from `gh pr merge`-only to any merge of a PR or feature branch into the default branch.
+- Aligned `code-review` (chat-only findings when there is no PR, stronger `ponytail-review` trigger) and `conventional-commits` (native `git merge --squash` example; PR-only footers noted) with local-branch mode.
+- Synced `README.md` and site docs (safety rules, plan-workflow overview) with the broadened merge rule, the project visibility gate, and local-branch mode.
+
 ## [0.2.4] - 2026-12-14
 
 ### Added
