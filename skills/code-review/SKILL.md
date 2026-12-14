@@ -7,6 +7,10 @@ description: Review a branch diff or pull request for correctness, edge cases, a
 
 Review the full diff for **correctness**, **edge cases**, and **consistency** with surrounding code and project patterns. Ignore pedantic formatting, missing docstrings (unless project rules require them), and anything a linter or typechecker already flags.
 
+## Optional companion: `ponytail-review`
+
+If the `ponytail-review` skill is available in this session, load and use it for the analysis in Steps 1–2 (do not run both passes), still verifying spec-code-test alignment when `docs/specs/` exists, then post its findings in Steps 3–4. If `ponytail-review` is not installed, run Steps 1–2 below unchanged.
+
 ## Step 1. Gather context and scope
 
 ```bash
@@ -27,7 +31,7 @@ Review every touched file: tests for real assertions, config/YAML for syntax and
 
 ## Step 3. Post findings
 
-Tag each finding `[Bug]`, `[Consistency]`, or `[Edge Case]`, give a `file:line` reference, and group into **blockers**, **warnings**, and **suggestions**. Check existing feedback first and skip anything already raised:
+Group numbered findings into **Must fix** (bugs, security/data-loss risks, broken contracts), **Should fix** (missing tests on risky logic, real consistency or edge-case flaws, unnecessary code), and **Nice to have** (small improvements), skipping empty groups, each with a `file:line` reference. Check existing feedback first and skip anything already raised:
 
 ```bash
 gh pr view <ID> --json reviews,comments
@@ -39,5 +43,5 @@ gh pr review <ID> --comment --body '...'    # consolidated review (plain single-
 Report in chat before finishing:
 
 - Files reviewed, and any deliberately skipped with the reason
-- Findings by severity — blockers and warnings first, with `file:line` references
+- Findings by group — **Must fix** and **Should fix** first, numbered with `file:line` references
 - An explicit "looks good to merge" when the diff is clean, otherwise the fixes needed before merge
