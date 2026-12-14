@@ -53,6 +53,7 @@ If a screen spans two surfaces (e.g., **Operate** primary + **Monitor** secondar
 - Use modern, resilient CSS: CSS variables, Grid/Flex, semantic HTML (`<nav>`, `<main>`, `<details>`, `<th scope>`, `<dialog>`), visible `:focus-visible` outlines, `prefers-reduced-motion`, and `>= 44px` touch targets on mobile.
 - Prioritize typography, alignment, and spacing hierarchy before adding borders, boxes, or icons.
 - Prevent mobile focus zoom by keeping form controls (`input`, `select`, `textarea`) at `>= 16px` on mobile/coarse-pointer viewports rather than disabling pinch-to-zoom.
+- Prefer system or locally bundled fonts, inline SVGs (no external font/icon CDNs), and synthetic placeholder copy by default.
 
 ## 5. Slop Diagnostic: score before you fix
 

@@ -8,7 +8,7 @@ Every harness loads `rules/AGENTS.md` on top-level sessions (while keeping child
 ## Hard rules
 
 - **Approve before editing:** Your agent must get explicit user approval on a plan using the harness's native approval UI before modifying code.
-- **No surprise merges or history rewrites:** Never runs `gh pr merge` without explicit approval, and never force-pushes or amends on `main`.
+- **No surprise merges or history rewrites:** Never merges a PR or feature branch into the default branch without explicit approval, and never force-pushes or amends on `main`.
 - **Approve new dependencies:** Must ask before installing any new package or dependency.
 - **Green commits only:** Every commit must build and pass tests.
 - **No remote SSH execution:** Prepares commands and files for you to run rather than running commands over `ssh`.
@@ -18,6 +18,7 @@ Every harness loads `rules/AGENTS.md` on top-level sessions (while keeping child
 
 - **Don't trust, verify:** Every factual claim must be grounded in a tool check (file read, command output, or search result) with a citation.
 - **Privacy by default:** Prefer local/self-hosted tools, apply least privilege, and keep personal harness configs out of online git repositories.
+- **Ask before publishing (private by default):** Default to **private** and confirm whether a new project should be **private**, **local-only**, or **public** (and on which host) before creating a remote or pushing, then record the choice (along with default workflow mode and privacy/CDN preferences) in `CONTRIBUTING.md` so future sessions do not re-ask.
 - **Open source first:** Run `gitscout` before writing new tools or skills from scratch; keep licenses and credit when adapting permissive open-source code.
 
 ## Optional companion: Ponytail

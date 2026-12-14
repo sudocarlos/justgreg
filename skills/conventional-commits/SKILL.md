@@ -44,3 +44,14 @@ see pull request #45'
 ```
 
 Use a plain single-quoted `--body '...'` (no `$(...)` command substitution or heredoc) to avoid triggering subshell permission prompts. Avoid apostrophes inside the body, or pass `--body-file <file>` if needed.
+
+Without a PR (e.g., `plan-workflow` local-branch mode), merge natively and give the commit the same subject and body:
+
+```bash
+git checkout <default-branch>
+git merge --squash <branch>
+git commit -m 'chore(deps): bump runtime versions' -m '- update Node to 24.x in Dockerfile and CI workflows
+- add CHANGELOG entry under [Unreleased]'
+```
+
+The `closes #N` and `see pull request #N` footers are PR-only.

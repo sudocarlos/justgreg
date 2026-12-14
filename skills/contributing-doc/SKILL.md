@@ -13,6 +13,7 @@ Cover:
 - **Coding style** - naming, layout, idioms, error handling, testing expectations
 - **UX patterns** *(when the repo has a UI)* - interaction flows, messaging and copy tone, accessibility
 - **UI guidelines** *(when the repo has a UI)* - components, spacing, color and typography tokens, responsive rules
+- **Privacy, visibility & workflow defaults** - repository visibility/host (`private` default, `local-only`, or `public`), default `plan-workflow` mode (`PR` vs. `local-branch`), and privacy/offline/CDN policy (no-CDN/vendored vs. pinned CDN) so agents do not re-ask every session
 - **Versioning & changelog** - whether the repo follows Semantic Versioning (`vMAJOR.MINOR.PATCH`) and expects PRs to add an entry under `CHANGELOG.md`'s `[Unreleased]` section
 
 Keep it living: when a review or the user corrects a convention, update `CONTRIBUTING.md` so the next contributor - human or agent - inherits the fix.

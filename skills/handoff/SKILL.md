@@ -8,7 +8,7 @@ description: Create or resume a concise cross-harness session handoff snapshot w
 ## Creating a handoff (before switching)
 
 1. **Choose the handoff target:**
-   - If an active draft PR exists for this branch (per `plan-workflow`), update a `## Handoff` section at the bottom of the PR body or post a handoff comment.
+   - If an active draft PR exists for this branch (per `plan-workflow`), update a `## Handoff` section at the bottom of the PR body or post a handoff comment. On **public** repos, keep local paths or machine-specific context in untracked `.agent-handoff.md` instead of a public PR comment.
    - Otherwise, write a local, untracked `.agent-handoff.md` at the repo root (remind the user not to commit it, or check `.gitignore`).
 2. **Write a compact snapshot (under 40 lines) with only verified facts:**
    - **Goal:** one-sentence summary of the user's objective.

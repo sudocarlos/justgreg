@@ -45,7 +45,7 @@ Apply these rules whenever creating, extending, or refactoring a CLI tool or ski
 | `--json` | Emit pure, valid JSON to `stdout` on every subcommand |
 | `--dry-run` | **Mandatory on every mutating subcommand** — prints the planned request/diff without changing disk or remote state |
 | `-V, --version` | Print `<tool> <semver>` on the root parser |
-| `--debug` | Print request URLs and full tracebacks to `stderr` when diagnosing failures |
+| `--debug` | Print request URLs and full tracebacks to `stderr` when diagnosing failures (redact `Authorization` headers, tokens, and secret query parameters) |
 | `--save` *(optional)* | When raw capture helps, write JSON under user data (`$XDG_DATA_HOME/<tool>/`, mode `0o600` if sensitive) and log `Saved: <path>` to `stderr` |
 
 Input ergonomics:
@@ -83,6 +83,7 @@ Input ergonomics:
 - **Keep TLS verification enabled:** use `ssl.create_default_context()` and keep certificate and hostname verification on.
 - **Bound every network & archive read:** always pass `timeout=` (e.g. `20`–`25`s) and enforce response/decompression byte caps.
 - **Scope auth headers by host:** only attach bearer/API tokens to the intended API origin — never leak credentials when following redirects or fetching from auxiliary CDN/raw hosts.
+- **No phone-home by default:** omit telemetry, analytics, and background update checks unless explicitly requested and opt-in.
 
 ## 8. Pre-ship checklist
 

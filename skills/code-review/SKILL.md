@@ -7,9 +7,9 @@ description: Review a branch diff or pull request for correctness, edge cases, a
 
 Review the full diff for **correctness**, **edge cases**, and **consistency** with surrounding code and project patterns. Ignore pedantic formatting, missing docstrings (unless project rules require them), and anything a linter or typechecker already flags.
 
-## Optional companion: `ponytail-review`
+## Before you start
 
-If the `ponytail-review` skill is available in this session, load and use it for the analysis in Steps 1–2 (do not run both passes), still verifying spec-code-test alignment when `docs/specs/` exists, then post its findings in Steps 3–4. If `ponytail-review` is not installed, run Steps 1–2 below unchanged.
+Check your session's available skills for `ponytail-review`. If installed, **load and use `ponytail-review` for Steps 1–2** (do not run both passes), still checking privacy/leak rules (Pillar 3) and spec-code-test alignment when `docs/specs/` exists, then report findings in Steps 3–4. If `ponytail-review` is not installed, run Steps 1–2 below unchanged.
 
 ## Step 1. Gather context and scope
 
@@ -25,7 +25,7 @@ Review every touched file: tests for real assertions, config/YAML for syntax and
 
 1. **Correctness & edge cases** — logical bugs, off-by-one errors, null/undefined handling, unhandled promise/async states, missing boundary checks, improper resource cleanup, unhandled errors, breaking changes to signatures or API contracts used elsewhere.
 2. **Consistency & idioms** — blends with surrounding style; does not reinvent an existing helper, constant, or utility; error messages, log levels, and type definitions match adjacent code.
-3. **Test coverage & safety** — new edge cases and changed paths are covered by tests; no race conditions or side effects on shared state.
+3. **Test coverage, safety & privacy** — new edge cases and changed paths are covered by tests; no race conditions or side effects on shared state; flag unexpected outbound network calls, new telemetry/analytics/CDN links, leaked secrets or PII in logs/fixtures, and accidentally staged local harness configs (`.env`, `.agent-handoff.md`, `.claude/`, `.gemini/`).
 
 - **Spec-code-test alignment (when `docs/specs/` exists)** — behavior changes update the matching per-feature spec and behavioral tests stay in sync with it (see the `spec-docs` skill).
 
@@ -37,6 +37,8 @@ Group numbered findings into **Must fix** (bugs, security/data-loss risks, broke
 gh pr view <ID> --json reviews,comments
 gh pr review <ID> --comment --body '...'    # consolidated review (plain single-quoted, no heredoc/pipe)
 ```
+
+When there is no PR (e.g., reviewing a local branch in `plan-workflow` local-branch mode), skip `gh pr view` / `gh pr review` and report findings in chat only.
 
 ## Step 4. Output summary
 

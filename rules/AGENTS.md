@@ -1,7 +1,7 @@
 # Hard rules
 
 - Get explicit user approval on a plan before editing code using your harness's native approval UI (see your active Harness Tool Mapping — never ask plain-text "Proceed?" when a native approval or choice tool exists)
-- Never run `gh pr merge` without explicit user approval
+- Never merge a PR or feature branch into the default branch without explicit user approval
 - Never force-push or amend on `main`
 - Ask explicit user approval before installing any new dependency or package
 - Every commit must build and pass tests
@@ -12,6 +12,7 @@
 
 - **Don't trust, verify:** ground every factual claim in something actually checked with a tool (file read, command output, search result), never memory or plausibility. Cite the source (file path + lines, command, or URL). If you cannot verify a claim, state that explicitly.
 - **Privacy & security by default:** minimize data exposure, prefer local/self-hosted over cloud, apply least privilege, and keep local harness configs out of online git repositories.
+- **Project visibility gate:** Before initializing a remote or publishing a new project, default to **private** and confirm with the user whether it should be **private** (recommended default), **local-only**, or **public** (and on which host). Never create a remote repository or push a new project without confirming visibility and host first. Record the user's chosen visibility, default `plan-workflow` mode, and privacy/CDN preferences in the project's `CONTRIBUTING.md` so future sessions do not re-ask.
 
 # Open Source First
 
