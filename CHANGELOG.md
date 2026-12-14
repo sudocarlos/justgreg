@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-13
+
+### Changed
+- Updated `skill-authoring` and `rules/AGENTS.md` to support auditing existing skills, adding the deletion/scar-tissue test (`git log -p` check before cutting guardrails), anti-hedge trigger precision, and cross-skill scope/handoff alignment rules.
+
 ## [0.2.1] - 2026-12-13
 
 ### Changed
