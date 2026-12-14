@@ -46,7 +46,7 @@ Implement the approved plan, working only in the worktree directory on its branc
 
 ## Step 4. Review
 
-After the push succeeds, follow the `code-review` skill to review the full diff and post findings to the PR. Address blockers and warnings as new commits on the same branch, then re-review the updated diff.
+After the push succeeds, follow the `code-review` skill to review the full diff and post findings to the PR. Address **Must fix** and **Should fix** findings as new commits on the same branch, then re-review the updated diff.
 
 Report the implementation summary and review outcome to the user only after the push succeeds.
 

@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.2.1] - 2026-12-13
 
 ### Changed
-- Updated `code-review` to optionally delegate analysis (Steps 1–2) to `ponytail-review` when that companion skill is installed, mapping severities cleanly into PR review comments while keeping standalone behavior unchanged.
+- Updated `code-review` and `plan-workflow` to use unified **Must fix / Should fix / Nice to have** review categories and optionally delegate analysis (Steps 1–2) to `ponytail-review` when that companion skill is installed, keeping standalone behavior unchanged.
 
 ## [0.2.0] - 2026-12-13
 
