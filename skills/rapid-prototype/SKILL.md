@@ -47,8 +47,16 @@ borders) resolve to Basecoat tokens.
 3. **Read json-server v1 rules on demand:** For query operators, sorting,
    pagination, relations, and v0→v1 breaking changes, read
    [references/json-server-v1.md](./references/json-server-v1.md).
-4. **String IDs in `db.json`:** Every record's `id` must be a string (`"1"`,
-   `"iss-1"`). `json-server` v1 auto-generates string IDs on `POST`.
+4. **String IDs & synthetic data in `db.json`:** Every record's `id` must be a string (`"1"`,
+   `"iss-1"`). `json-server` v1 auto-generates string IDs on `POST`. Use synthetic fixtures only — never put real PII or secrets in `db.json`.
+
+## Privacy / Offline Mode (No-CDN)
+
+Honor any no-CDN or privacy policy recorded in `CONTRIBUTING.md`:
+
+- **Vendor locally (`public/vendor/`):** Download pinned `basecoat.cdn.min.css`, `all.min.js`, and `alpine.min.js` into `public/vendor/` with a `VERSIONS.txt` (version + license) and load via `./vendor/...`. Either vendor `@tailwindcss/browser@4` as well, or drop Tailwind Play CDN and rely on Basecoat classes plus plain CSS Grid/Flex.
+- **CDN hardening (when CDN is allowed):** Pin exact versions (no floating `@3` tags) and prefer `integrity="sha384-..."`, `crossorigin="anonymous"`, and `referrerpolicy="no-referrer"`.
+- **Enforce with CSP:** Add a restrictive `Content-Security-Policy` `<meta>` (`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self';`). Note that standard Alpine.js needs `'unsafe-eval'` in `script-src` (or use `@alpinejs/csp` for strict CSP without `'unsafe-eval'`).
 
 ## Alpine.js + Basecoat JS Lifecycle
 
@@ -88,14 +96,14 @@ newly added DOM nodes. Apply these rules when mixing Alpine.js with Basecoat:
 ## Run & Verify Workflow
 
 1. Write `db.json` and `public/index.html` (plus `public/app.js` if needed).
-2. Start the server from the project root (pass `--yes` so non-interactive agent terminals do not hang on `Ok to proceed? (y)`):
+2. Start the server from the project root bound to localhost (pass `--yes` so non-interactive agent terminals do not hang on `Ok to proceed? (y)`):
    ```bash
-   npx --yes json-server db.json
+   npx --yes json-server --host 127.0.0.1 db.json
    ```
    `json-server` v1 serves both the REST API and `./public` at
-   `http://localhost:3000` (use `--port <port>` if 3000 is busy). Do **not**
+   `http://127.0.0.1:3000` (use `--port <port>` if 3000 is busy). Do **not**
    pass v0 flags (`--watch`, `--delay`).
-3. Verify `http://localhost:3000` in the browser (or via `webapp-qa` for full
+3. Verify `http://127.0.0.1:3000` in the browser (or via `webapp-qa` for full
    end-to-end checks) to confirm:
    - Initial records load from `db.json`.
    - Create, update, and delete persist across a full page reload.

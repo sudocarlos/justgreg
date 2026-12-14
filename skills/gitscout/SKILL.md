@@ -34,3 +34,4 @@ python3 scripts/gitscout.py tree owner/repo
 - Unauthenticated GitHub search allows ~10 req/min; keep `--limit` small (default 10).
 - On HTTP 403/429, the tool skips that forge with a stderr note — do not hammer retries.
 - Never clone a repo just to evaluate it; use `peek` and `tree`.
+- **Query hygiene & offline fallback:** search with generic capability keywords only (never proprietary codenames or snippets containing secrets); when offline or sandboxed with no network access, skip scouting with a brief note rather than blocking the workflow.

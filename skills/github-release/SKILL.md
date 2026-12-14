@@ -11,7 +11,7 @@ Two approval gates: content review, then release type. Do not create the release
 2. **Update `CHANGELOG.md` (if present)** - move items under `## [Unreleased]` into a new `## [vX.Y.Z] - YYYY-MM-DD` section (leaving a fresh empty `## [Unreleased]` heading at the top) before tagging.
 3. **Display and confirm** - show the full tag, title, changelog diff (if any), and release notes, and ask for explicit approval.
 4. **Choose type** - ask whether this is `--draft`, `--prerelease`, or latest (no flag).
-5. **Create** - only after approval. Write the approved release notes to a file (so backtick-wrapped commit SHAs are not shell-expanded), pass `--notes-file`, and remove the file afterward if temporary:
+5. **Create** - only after approval. Write the approved release notes to a file (so backtick-wrapped commit SHAs are not shell-expanded), pass `--notes-file`, and remove the file afterward if temporary. For local-only or non-GitHub repos, create an annotated git tag (`git tag -a <tag> -F <notes-file>`) instead of `gh release create`:
 
 ```bash
 gh release create <tag> --title "<title>" --notes-file <notes-file> [--draft | --prerelease]

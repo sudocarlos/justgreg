@@ -44,3 +44,4 @@ Write `{output_dir}/report.md` using `templates/qa-report-template.md` (relative
 ## Guardrails
 
 - Avoid destructive actions against production data unless using a disposable test instance or explicit user approval.
+- Keep `{output_dir}` (`qa-output/`) untracked/gitignored (never commit raw captures), use synthetic test inputs only, and redact tokens or PII from screenshots and `report.md` before sharing.
