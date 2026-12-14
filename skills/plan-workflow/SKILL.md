@@ -7,9 +7,16 @@ description: End-to-end workflow for non-trivial feature, bug fix, or refactor w
 
 Phases run in one session. Explore the codebase with your harness's read/search tools, draft the plan using the planning and approval workflow in your active `AGENTS.md`, and get **explicit approval before editing code**. Track multi-step execution with your harness's native progress/checklist tool.
 
+## Mode selection
+
+Check the project's `CONTRIBUTING.md` first for its recorded default mode so you do not re-ask every session.
+
+- **PR mode:** Public/shared repos, repos with branch protection or PR-triggered CI, or when configured/requested.
+- **Local-branch mode:** Default for local-only repos, optional default for private/personal repos without PR/CI requirements, and **always selectable per branch** (even in PR-mode repos) when working offline or handling a branch locally — skips GitHub issues/PRs and communicates *what* and *why* via native `git` commits and squash/merge messages.
+
 ## Step 1. Worktree & branch
 
-Create or reuse the feature worktree and branch before opening a draft PR. Prefer your harness's native worktree tool from the active `AGENTS.md` (**Worktrees** bullet), falling back to `git worktree`:
+Create or reuse the feature worktree and branch. Prefer your harness's native worktree tool from the active `AGENTS.md` (**Worktrees** bullet), falling back to `git worktree`:
 
 ```bash
 git worktree list                                        # reuse if one exists
@@ -19,16 +26,17 @@ git worktree add ../<dir> <existing-branch>              # existing branch
 
 Continuing an existing PR? Get the branch first with `gh pr view <ID> --json headRefName`.
 
-If the branch has no commits ahead of `<default-branch>` yet, push an initial commit so GitHub accepts the draft PR:
+PR mode only — if the branch has no commits ahead of `<default-branch>` yet, push an initial commit so GitHub accepts the draft PR:
 
 ```bash
 git commit --allow-empty -m "chore: start <branch>"
 git push -u origin <branch>
 ```
 
-## Step 2. Issue + draft PR
+## Step 2. Track the plan
 
-Reuse an existing issue/PR if one matches, otherwise create them from the worktree branch.
+- **Local-branch mode:** Keep the approved plan in the session/plan artifact (or an untracked `.agent-handoff.md` via the `handoff` skill if switching harnesses) and move to Step 3.
+- **PR mode:** Reuse an existing issue/PR if one matches, otherwise create them from the worktree branch:
 
 ```bash
 gh issue list --search '...'
@@ -42,28 +50,34 @@ Use plain single-quoted `--body '...'` or `--body-file <path>` for multi-line pl
 
 ## Step 3. Implementation
 
-Implement the approved plan, working only in the worktree directory on its branch (optionally delegate execution to the `implement` skill). Re-read the plan from the PR body before the first edit. Make the smallest complete change, update per-feature specs via the `spec-docs` skill when applicable, and run the build or the relevant tests to verify before committing. Commit each logical unit of work; push when the step is complete.
+Implement the approved plan, working only in the worktree directory on its branch (optionally delegate execution to the `implement` skill). Re-read the plan from the PR body (or the plan artifact in local-branch mode) before the first edit. Make the smallest complete change, update per-feature specs via the `spec-docs` skill when applicable, and run the build or the relevant tests to verify before committing. Commit each logical unit of work; push when the step is complete (PR mode).
 
 ## Step 4. Review
 
-After the push succeeds, follow the `code-review` skill to review the full diff and post findings to the PR. Address **Must fix** and **Should fix** findings as new commits on the same branch, then re-review the updated diff.
+Load and follow the `code-review` skill (delegating analysis to `ponytail-review` when installed) to review the full diff. In PR mode, review after the push succeeds and post findings to the PR; in local-branch mode, review `git diff <default-branch>...HEAD` and report findings in chat without posting to a PR. Address **Must fix** and **Should fix** findings as new commits on the same branch, then re-review the updated diff.
 
-Report the implementation summary and review outcome to the user only after the push succeeds.
+Report the implementation summary and review outcome to the user only after the push succeeds (PR mode) or the review is complete (local-branch mode).
 
-## Step 5. Wait for checks
+## Step 5. Checks
 
-Before requesting merge approval, wait for CI to finish and pass:
+Before requesting merge approval, make sure CI (PR mode) or the local build/tests (local-branch mode) pass.
+
+PR mode — wait for CI to finish and pass:
 
 ```bash
 gh pr checks <ID> --watch
 ```
 
-If a check fails, fix it with a new commit, push, and re-run `gh pr checks <ID> --watch`.
+If a check fails, fix it with a new commit, push, and re-run `gh pr checks <ID> --watch`. In local-branch mode, run the repo's local build/test commands instead and fix any failures the same way.
 
 ## Step 6. Merge & cleanup
 
-Requires explicit user approval. Follow the `conventional-commits` skill for the squash subject and body. After the PR merges, remove the worktree:
+Requires explicit user approval in both modes. Follow the `conventional-commits` skill for the squash subject and body.
+
+PR mode — merge with `gh pr merge --squash`, then remove the worktree:
 
 ```bash
 git worktree remove ../<dir>
 ```
+
+Local-branch mode — from the default-branch checkout, run `git merge --squash <branch>` + `git commit` with a conventional subject and a bulleted *what & why* body (or `git merge --no-ff <branch>` to preserve branch commits), then clean up the worktree (native cleanup or `git worktree remove ../<dir>` + `git branch -D <branch>`). Push only if the repo has a remote and the user asks.
