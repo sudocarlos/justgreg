@@ -1,6 +1,6 @@
 {
   "name": "justgreg",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "OpenCode plugin entrypoint for justgreg (multi-harness vibe-coding and engineering toolkit)",
   "type": "module",
   "main": ".opencode/plugins/justgreg.js",
