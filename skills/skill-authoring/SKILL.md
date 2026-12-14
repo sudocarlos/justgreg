@@ -1,21 +1,27 @@
 ---
 name: skill-authoring
-description: Conventions for authoring and editing portable, multi-harness skills — triggerable frontmatter, progressive disclosure, bundled-vs-user data boundaries, strict shell hygiene, and verification. Use when creating or editing a skill's SKILL.md, references, templates, or scripts; for CLI script design details, pair with cli-design.
+description: Conventions for authoring, editing, and auditing portable, multi-harness skills — triggerable frontmatter, progressive disclosure, signal density, scope boundaries, bundled-vs-user data splits, strict shell hygiene, and verification. Use when creating, editing, or auditing a skill's SKILL.md, references, templates, or scripts; for CLI script design details, pair with cli-design.
 ---
 
 # Skill Authoring
 
-Standing rules for skills you create or edit. Apply them at creation time, not as a retrofit pass.
+Standing rules for skills you create, edit, or audit.
 
 ## Frontmatter & triggering
 
 - Every `SKILL.md` must have YAML frontmatter with `name` matching the skill's folder name (lowercase kebab-case).
-- Write a crisp `description` stating **what** the skill does, **when** to use it, and (when easily confused with adjacent work) **when not** to use it.
+- Write a crisp `description` stating **what** the skill does, **when** to use it, and (when easily confused with adjacent work) **when not** to use it. Avoid soft hedge qualifiers that let an agent rationalize skipping a default workflow.
 
-## Progressive disclosure
+## Progressive disclosure & signal density
 
-- Keep `SKILL.md` concise and scannable — put the core rules and decision order in `SKILL.md`, and push bulky reference tables, templates, or detailed CLI examples into `references/`, `templates/`, or a bundled script's `--help`.
-- Never pad a skill with boilerplate nobody needs.
+- Keep `SKILL.md` concise and scannable — put core rules and decision order in `SKILL.md`, and push bulky reference tables, templates, or detailed CLI examples into `references/`, `templates/`, or a bundled script's `--help`.
+- Apply the deletion test to every section and bullet: if removing a line would not cause an agent to make a worse decision, cut it.
+- Cut niche scar tissue left over from one-off projects that does not serve the plugin's users, but check `git log -p` before removing an unusual guardrail so you do not drop a real harness or regression fix.
+
+## Scope boundaries & handoffs
+
+- Keep one clear job per skill. Cross-link instead of duplicating rules already enforced by `AGENTS.md` or another skill.
+- Keep vocabulary, file paths, and status/severity labels aligned across skills that chain together so handoffs need no translation layer.
 
 ## Bundled assets vs. user data
 

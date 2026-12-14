@@ -52,5 +52,5 @@ Load the matching skill when the task starts; do not wait to be asked.
 - Writing or updating per-feature specs and behavioral tests - `spec-docs`
 - Searching existing open-source projects before building - `gitscout`
 - Designing, building, or refactoring Python/shell CLIs or skill scripts - `cli-design`
-- Creating or editing skills - `skill-authoring`
+- Creating, editing, or auditing skills - `skill-authoring`
 - Switching harnesses mid-task (e.g. hitting token limits) - `handoff`
