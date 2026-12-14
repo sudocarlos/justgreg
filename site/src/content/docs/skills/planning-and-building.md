@@ -28,9 +28,11 @@ Conventions for designing, building, or refactoring Python/shell CLIs and bundle
 End-to-end discipline for non-trivial features, fixes, or refactors (default unless you ask to work directly on the default branch):
 
 1. Draft a plan and obtain explicit user approval before editing code.
-2. Open a GitHub issue and draft PR, then isolate changes in a dedicated `git worktree`.
+2. Isolate changes in a dedicated `git worktree`; PR mode adds a GitHub issue and draft PR.
 3. Implement with tests and per-feature spec updates (`spec-docs`).
 4. Run `code-review`, verify CI checks, and wait for explicit approval before merging.
+
+Two modes (default recorded in `CONTRIBUTING.md`): **PR mode** for public/shared repos, branch protection, or PR-triggered CI; **local-branch mode** — default for local-only repos, optional for private/personal repos, and always selectable per branch when working offline or locally — skips GitHub issues/PRs and records *what* and *why* via native `git` commits and squash merges.
 
 ## implement
 

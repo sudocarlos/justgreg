@@ -40,7 +40,7 @@ Once justgreg is installed, you don't need to memorize slash commands. Just desc
 |-------|--------------|
 | `gitscout` | Stdlib-only GitHub + GitLab scout (`search`, `peek`, `tree`) to find existing open-source tools before building from scratch. |
 | `cli-design` | Human- and agent-ergonomic conventions for Python/shell CLIs and skill scripts (subcommands, standard flags, `--help` examples, streams, exit codes, XDG state, offline tests). |
-| `plan-workflow` | Plan & get approval -> GitHub issue & draft PR -> git worktree -> implement -> review -> CI checks -> merge. |
+| `plan-workflow` | Plan & get approval -> git worktree -> GitHub issue & draft PR (PR mode) or native local-branch merge -> implement -> review -> checks -> merge. |
 | `implement` | Confirm model tier with the user, then execute an approved plan in an isolated `implementer` subagent. |
 | `spec-docs` | Write and update per-feature behavioral specs and tests. |
 | `handoff` | Save or resume a compact `<40`-line snapshot when switching harnesses or starting a fresh session. |
