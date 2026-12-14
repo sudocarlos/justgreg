@@ -7,6 +7,10 @@ description: Review a branch diff or pull request for correctness, edge cases, a
 
 Review the full diff for **correctness**, **edge cases**, and **consistency** with surrounding code and project patterns. Ignore pedantic formatting, missing docstrings (unless project rules require them), and anything a linter or typechecker already flags.
 
+## Optional companion: `ponytail-review`
+
+If the `ponytail-review` skill is available in this session, load and use it for the analysis in Steps 1–2 (do not run both passes), still verifying spec-code-test alignment when `docs/specs/` exists. Carry its findings into Steps 3–4 by mapping **Must fix** -> blockers, **Should fix** -> warnings, and **Nice to have** -> suggestions, and still post the consolidated review to the PR. If `ponytail-review` is not installed, run Steps 1–2 below unchanged.
+
 ## Step 1. Gather context and scope
 
 ```bash

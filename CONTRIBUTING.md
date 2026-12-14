@@ -60,7 +60,7 @@ Maintainer guide for developing `justgreg` itself. This file is **not** loaded a
 4. **Strict shell hygiene in skills and harnesses.** Inside `skills/` and `harnesses/`:
    - No `$(...)` command substitutions, heredocs (`<<`), or `--body-file -` stdin redirections (prefer plain single-quoted `--body '...'`, separate commands, or `--body-file <path>`).
    - No absolute or home paths (`/Users/...`, `/home/...`, `~/...`, `os.path.expanduser`); resolve bundled files relative to the skill or script directory.
-5. **Keep `justgreg` standalone.** Do not bundle or depend on companion plugins like `ponytail`.
+5. **Keep `justgreg` standalone.** Do not bundle or require companion plugins like `ponytail` (optional delegation when a companion skill is already installed is fine).
 
 ---
 
