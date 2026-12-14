@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prototype</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme inline {
+      --color-background: var(--background);
+      --color-foreground: var(--foreground);
+      --color-primary: var(--primary);
+      --color-primary-foreground: var(--primary-foreground);
+      --color-muted: var(--muted);
+      --color-muted-foreground: var(--muted-foreground);
+      --color-accent: var(--accent);
+      --color-accent-foreground: var(--accent-foreground);
+      --color-destructive: var(--destructive);
+      --color-border: var(--border);
+    }
+    @layer base {
+      *, ::before, ::after { border-color: var(--border); }
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/all.min.js"></script>
+  <!-- Optional: load ./app.js (with defer) before Alpine when using Alpine.data() -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+</head>
+<body>
+  <main class="mx-auto max-w-4xl p-6" x-data>
+    <!-- Prototype content -->
+  </main>
+</body>
+</html>

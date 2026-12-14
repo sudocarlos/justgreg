@@ -6,32 +6,19 @@ written for users, not maintainers. Keep the tone neutral and non-sensational.
 ## Sections
 
 ### What's New
-The most important changes in this release.
+The most important user-facing changes in this release.
 
-- **Bold lead-in** followed by a brief description.
-- Bold lead-ins are 1-4 words naming the feature or area ("Connection handling",
-  "XYZ selection").
-- Each item is 1-2 sentences, preferring brevity.
-- Always describe the impact on the user experience - what changed for the
-  person using the product ("more reliable connections", "streamlined XYZ
-  selection").
-- Omit items that have no meaningful user-facing impact; move them to **More**.
+- Describe the impact on the user experience ("more reliable connections",
+  "streamlined XYZ selection").
+- Omit items with no meaningful user-facing impact; move them to **More**.
 
 ### Fixed
-Smaller bug fixes that may not directly affect the user experience.
-
-- **Bold lead-in** followed by a brief description.
-- Bug fixes, error corrections, and regressions that are worth surfacing without
-  elevating to "What's New".
-- Keep items to 1-2 sentences.
+Smaller bug fixes, error corrections, and regressions worth surfacing without
+elevating to **What's New**.
 
 ### More
-Changes that don't belong in the other sections.
-
-- **Bold lead-in** followed by a brief description.
-- CI, build, tooling, dependency, documentation, and other development
-  improvements.
-- Internal refactors with no user-facing impact.
+CI, build, tooling, dependency, documentation, and internal refactors with no
+user-facing impact.
 
 ## Formatting rules
 

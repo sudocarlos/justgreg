@@ -31,14 +31,14 @@ git push -u origin <branch>
 Reuse an existing issue/PR if one matches, otherwise create them from the worktree branch.
 
 ```bash
-gh issue list --search "..."
-gh issue create --title "<plan title>" --body "<what & why only>"
+gh issue list --search '...'
+gh issue create --title '<plan title>' --body '<what & why only>'
 gh pr list --head <branch>
-gh pr create --draft --base <default-branch> --head <branch> --title "..." --body "<full plan>"
+gh pr create --draft --base <default-branch> --head <branch> --title '...' --body-file <plan-file>
 # update existing: gh issue edit <ID> / gh pr edit <ID>
 ```
 
-Issue body = what and why only, no steps or acceptance criteria. PR body = the full plan, linked to the issue.
+Use plain single-quoted `--body '...'` or `--body-file <path>` for multi-line plans (no `$(...)` or heredocs). Issue body = what and why only, no steps or acceptance criteria. PR body = the full plan, linked to the issue.
 
 ## Step 3. Implementation
 

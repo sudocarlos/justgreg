@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-13
+
+### Changed
+- Audited and pruned bundled skills against `rules/AGENTS.md`, `harnesses/*/AGENTS.md`, and `skill-authoring`: removed inherited project scar tissue and duplicated rules across `ui-design`, `rapid-prototype`, `spec-docs`, `conventional-commits`, `webapp-qa`, `github-pages`, `handoff`, and `gitscout`.
+- Added explicit negative trigger boundaries (`when not`) across 9 skill frontmatter descriptions and aligned cross-skill handoffs (`ui-design` <-> `rapid-prototype` <-> `webapp-qa`, `spec-docs` <-> `contributing-doc`, `implement` reasoning-effort alignment, and `plan-workflow` `--body-file` shell hygiene).
+- Standardized bundled templates under `templates/` (`rapid-prototype/templates/index.html`, `spec-docs/templates/spec-template.md`, `github-release/templates/release-notes-template.md`).
+
 ## [0.2.2] - 2026-12-13
 
 ### Changed

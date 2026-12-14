@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: Design process, layout architecture, interactive HTML prototyping, and anti-AI-slop self-audit for web UIs and redesigns. Use when designing new product flows, prototypes, or UX overhauls before implementing production templates.
+description: Design process, layout architecture, interactive HTML prototyping, and anti-AI-slop self-audit for web UIs and redesigns. Use when designing new product flows, static prototypes, or UX overhauls before implementing production templates. Do not use for live CRUD prototypes (hand off to rapid-prototype) or minor styling tweaks in an existing codebase.
 license: MIT
 ---
 
@@ -8,14 +8,9 @@ license: MIT
 
 *Adapted from BadTechBandit / Hermes Agent `claude-design` skill (MIT).*
 
-## When to use
-
-Use for UX overhauls, interactive product prototypes, visual option boards, dashboards, admin consoles, onboarding flows, and component explorations.
-
 - **Process, layout, flows, static/single-file HTML prototypes** -> `ui-design` (this skill).
-- **Clickable prototypes that need live CRUD data & REST persistence** -> pair with or hand off to `rapid-prototype`.
-
-If the user asks for production implementation in an existing repo, build in the repo's actual stack (after prototyping/approval when doing a major UX rework).
+- **Live CRUD data & REST persistence** -> hand off to `rapid-prototype`.
+- **Production implementation in an existing repo** -> build in the repo's actual stack after prototyping/approval.
 
 ## 1. Start from context, not vibes
 
@@ -50,17 +45,14 @@ If a screen spans two surfaces (e.g., **Operate** primary + **Monitor** secondar
    - When exploring options, produce 2–3 genuinely distinct compositions (**Conservative**, **Strong-fit**, **Divergent**) rather than mere color swaps — or expose layout/theme/density controls via a small collapsible `Tweaks` toggle.
    - Consolidate once the user picks a direction.
 6. **Run the Slop Diagnostic** (below) and fix structural tells before visual polish.
-7. **Verify** in a browser (console errors, primary + mobile/360px viewport, keyboard focus, dark/light scheme) before reporting done. Never claim browser checks that did not run.
+7. **Verify** in a browser (console errors, primary + mobile/360px viewport, keyboard focus, dark/light scheme) or run `webapp-qa` for full end-to-end checks. Report the chosen surface archetype and Slop Diagnostic score when summarizing.
 
 ## 4. Content & craft discipline
 
-- Every element must earn its place: no fake metrics, decorative stats, icon-topped feature grids, left-border accent rails, unearned glassmorphism, rainbow palettes, or filler copy.
+- Every element must earn its place: no fake metrics, filler copy, or compositional/decorative tells listed in the Slop Diagnostic below.
 - Use modern, resilient CSS: CSS variables, Grid/Flex, semantic HTML (`<nav>`, `<main>`, `<details>`, `<th scope>`, `<dialog>`), visible `:focus-visible` outlines, `prefers-reduced-motion`, and `>= 44px` touch targets on mobile.
 - Prioritize typography, alignment, and spacing hierarchy before adding borders, boxes, or icons.
-- Respect copyright: borrow general principles (density, hierarchy, keyboard affordances) rather than cloning branded UIs.
 - Prevent mobile focus zoom by keeping form controls (`input`, `select`, `textarea`) at `>= 16px` on mobile/coarse-pointer viewports rather than disabling pinch-to-zoom.
-- Keep transient confirmations and undo actions in dismissible floating flash toasts (auto-dismissing, current-session only)—never permanent in-flow banners. Ensure every alert and dynamic table cell wraps (`min-width: 0; overflow-wrap: anywhere`) and flattens nested objects instead of printing raw JSON.
-- Match everyday copy to the human tone of the UI while keeping collapsed advanced disclosures genuinely technical (using inline `(i)` tooltips when helpful to bridge domain jargon).
 
 ## 5. Slop Diagnostic: score before you fix
 
@@ -83,11 +75,3 @@ Audit the artifact separately *before* polishing. Score how many of these 10 tel
 - Tells **4, 5, 6, 7** -> **strip decoration** and replace with scale, weight, and spacing.
 
 Do not declare done while compositional tells (3, 8, 10) still fire.
-
-## 6. Final response format
-
-Report concisely:
-- Exact file path(s) created or modified
-- Surface archetype, key flow/variants included, and Slop Diagnostic score
-- Verification performed (and anything skipped)
-- Next decision needed from the user

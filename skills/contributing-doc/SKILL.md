@@ -1,6 +1,6 @@
 ---
 name: contributing-doc
-description: Write or update a repository's CONTRIBUTING.md so it captures the project's actual layout, commands, coding style, and (when applicable) UX/UI guidelines. Use before starting substantial work in a repo that lacks one, or when a review corrects a convention that should be recorded.
+description: Write or update a repository's CONTRIBUTING.md so it captures the project's actual layout, commands, coding style, and (when applicable) UX/UI guidelines. Use before starting substantial work in a repo that lacks one, or when a review corrects a convention that should be recorded. For per-feature behavior specs, use spec-docs instead.
 ---
 
 # CONTRIBUTING.md

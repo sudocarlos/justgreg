@@ -1,11 +1,9 @@
 ---
 name: handoff
-description: Create or resume a concise cross-harness session handoff snapshot when switching between coding harnesses (e.g. Claude Code, Antigravity, Codex, OpenCode) or hitting token limits. Use before switching harnesses mid-task or when picking up an in-progress task in a new harness.
+description: Create or resume a concise cross-harness session handoff snapshot when switching between coding harnesses (e.g. Claude Code, Antigravity, Codex, OpenCode) or hitting token limits. Use before switching harnesses mid-task or when picking up an in-progress task in a new harness; not a substitute for committing finished work or opening a PR.
 ---
 
 # Session Handoff
-
-Use this skill to preserve task state when switching between coding harnesses (or fresh sessions) mid-task so the next session picks up cold without re-exploring the codebase.
 
 ## Creating a handoff (before switching)
 
