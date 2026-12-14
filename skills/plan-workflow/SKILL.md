@@ -9,7 +9,7 @@ Phases run in one session. Explore the codebase with your harness's read/search 
 
 ## Step 1. Worktree & branch
 
-Create or reuse the feature worktree and branch before opening a draft PR.
+Create or reuse the feature worktree and branch before opening a draft PR. Prefer your harness's native worktree tool from the active `AGENTS.md` (**Worktrees** bullet), falling back to `git worktree`:
 
 ```bash
 git worktree list                                        # reuse if one exists

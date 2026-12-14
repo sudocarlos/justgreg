@@ -239,6 +239,7 @@ test("rules/AGENTS.md is harness-neutral and all 4 harnesses/<harness>/AGENTS.md
     for (const token of tokens) {
       assert.ok(text.includes(token), `${relPath} missing native tool token ${token}`);
     }
+    assert.ok(text.includes("- **Worktrees:**"), `${relPath} missing the symmetrical Worktrees bullet`);
   }
 });
 
