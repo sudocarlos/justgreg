@@ -40,10 +40,11 @@ Keep the site in a `site/` subfolder so it does not clutter an app or plugin roo
 
 ## 1. Create a New Site
 
-1. **Scaffold Starlight** (after user approval for new npm dependencies):
+1. **Scaffold Starlight** (after user approval for new npm dependencies; disable Astro telemetry):
 
 ```bash
 npm create astro@latest site -- --template starlight --no-git
+npx --prefix site astro telemetry disable
 ```
 
 2. **Configure `site` and `base` in `site/astro.config.mjs`:**
@@ -53,6 +54,7 @@ npm create astro@latest site -- --template starlight --no-git
 3. **Author the default splash page (`site/src/content/docs/index.mdx`):** Use `template: splash` with a concise hero (`tagline`, 1–2 `actions`) and structured links — avoid equal-weight icon-topped feature grids (run the `ui-design` Slop Diagnostic if adding custom layout).
 4. **Wire GitHub Actions deployment:** Copy `templates/deploy-pages.yml` (relative to this skill) to `.github/workflows/deploy-pages.yml`, keeping `path: site` (or `.` for a root docs repo) and matching the repo's default branch.
 5. **Enable Pages & optional custom domain:**
+   - **Visibility warning:** GitHub Pages sites are publicly readable on the internet by default (even on private repos unless GitHub Enterprise access control is enabled). Confirm public visibility before enabling Pages.
    - Set **Settings -> Pages -> Source -> GitHub Actions** (check status via `gh api repos/<owner>/<repo>/pages`; private repos require GitHub Pro/Team/Enterprise).
    - For a custom domain, put the bare domain (no `https://`, no trailing slash) in `site/public/CNAME`, point DNS (`A`/`AAAA` or `CNAME`), and enable **Enforce HTTPS**.
 6. **Trim `README.md`:** Keep a short pitch, quickstart/install snippet, and link to the live Pages site so docs do not drift.
@@ -62,7 +64,7 @@ npm create astro@latest site -- --template starlight --no-git
 - **Adding pages:** Create `.md`/`.mdx` files under `site/src/content/docs/` with `title` and `description` frontmatter and wire them into `sidebar` (or `autogenerate`).
 - **Use Starlight built-ins first:** Prefer `@astrojs/starlight/components` (`<Tabs syncKey="...">`, `<TabItem>`, `<Steps>`, `<Aside>`, `<CardGrid>`, `<Card>`, `<FileTree>`) over extra UI libraries; use `syncKey` on platform tabs so selections persist across pages.
 - **Custom landing page (Option 2):** Design via `ui-design`, create `site/src/pages/index.astro`, remove `site/src/content/docs/index.mdx` to avoid route collisions, and keep `/docs/*` in Starlight.
-- **Link & asset hygiene:** Account for `base` on internal links under `/<repo>/`, and store static files (`CNAME`, favicons, logos) in `site/public/`.
+- **Link & asset hygiene:** Account for `base` on internal links under `/<repo>/`, store static files (`CNAME`, favicons, logos, self-hosted fonts) in `site/public/`, prefer system or self-hosted fonts over external font CDNs, and omit third-party analytics/embeds by default.
 
 ## 3. Manage & Troubleshoot Deployments
 

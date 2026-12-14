@@ -35,6 +35,7 @@ A spec documents **intent and contracts**, not implementation mechanics.
   2. **Verification** - running them confirms the system still meets the expectation.
 - Cover the layers the project needs: unit (pure logic), integration (components together), end-to-end (user-facing flows, lighter). Match existing conventions before inventing structure.
 - Every key behavior the spec claims should be testable, and ideally tested. If a contract isn't worth a test, question whether it belongs in the spec.
+- Tests should run **offline by default** — stub or fake external network calls and never read real `.env` files or live user accounts.
 
 ## Spec - test alignment
 
