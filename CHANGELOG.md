@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-15
+
+### Changed
+- Updated Claude Code progress tool mapping in `harnesses/claude-code/AGENTS.md` and site docs from `TodoWrite` to `TaskCreate` / `TaskUpdate` / `TaskList` / `TaskGet`.
+- Updated OpenCode tool mapping in `harnesses/opencode/AGENTS.md`, `CONTRIBUTING.md`, and site docs to V2 names (`shell` with V1 `bash`, `subagent` with V1 `task`, conditional `todowrite`), and clarified that `worktree_create`/`worktree_list`/`worktree_remove` come from worktree plugins while `session.move` is native.
+- Extended `tests/verify.mjs` to assert `TaskCreate` in `harnesses/claude-code/AGENTS.md` and `subagent` in `harnesses/opencode/AGENTS.md`.
+
 ## [0.3.0] - 2026-12-14
 
 ### Added

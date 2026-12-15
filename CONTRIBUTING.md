@@ -2,7 +2,7 @@
 
 Maintainer guide for developing `justgreg` itself. This file is **not** loaded as part of the installed plugin — end-user plugin rules live in `rules/AGENTS.md`.
 
-> **Invariant:** Last verified `2026-12-14`. Harness CLIs and tool catalogs evolve quickly. Always check the **Official References** row first before changing harness tool mappings, and fall back to the harness's live tool list where a harness does not publish full App/CLI wire names (Antigravity App/CLI, Codex). Whenever an official reference or live tool list disagrees with the table below, update this file.
+> **Invariant:** Last verified `2026-12-15`. Harness CLIs and tool catalogs evolve quickly. Always check the **Official References** row first before changing harness tool mappings, and fall back to the harness's live tool list where a harness does not publish full App/CLI wire names (Antigravity App/CLI, Codex). Whenever an official reference or live tool list disagrees with the table below, update this file.
 
 ---
 
@@ -20,7 +20,7 @@ Maintainer guide for developing `justgreg` itself. This file is **not** loaded a
 | **Multi-Agent / Workflow** | `run_workflow` (Python), `swarm` (only when user invokes `/swarm`) | Nested `Agent`, `Workflow`, `SendMessage`/`ListAgents` | `spawn_agent` fan-out + `wait_agent` | `subagent` fan-out, `execute` (Code Mode) |
 | **Skills Loading** | Auto-discovered `skills/*/SKILL.md` | `Skill` tool + auto-discovery | Auto-discovered `./skills/` | `skill` tool + `.opencode/plugins/` |
 | **Browser & Web** | `browser` subagent (host-verified via `BROWSER_HOST_FACTS`, staged under `browser_sandbox/`), `search_web` | `WebSearch`, `WebFetch`; Playwright or Chrome DevTools MCP | Playwright / Chrome DevTools MCP | `webfetch`, `websearch`, `browser` (desktop Code Mode) or configured MCP |
-| **Worktrees** | `git worktree` via `run_command` or `invoke_subagent(Workspace: "share"\|"branch")` | `EnterWorktree` / `ExitWorktree` (or `git worktree` via `Bash`) | CLI `create_worktree` (`workspaceRoot`); App UI ("Create branch", "Hand off to local") | `worktree_create` / `worktree_list` / `worktree_remove` (or `git worktree` via `shell`) |
+| **Worktrees** | `git worktree` via `run_command` or `invoke_subagent(Workspace: "share"\|"branch")` | `EnterWorktree` / `ExitWorktree` (or `git worktree` via `Bash`) | CLI `create_worktree` (`workspaceRoot`); App UI ("Create branch", "Hand off to local") | `worktree_create` / `worktree_list` / `worktree_remove` (plugin) + `session.move` (native), or `git worktree` via `shell` |
 | **Scheduling / Timers** | `schedule` (one-shot / cron) | `CronCreate` / `CronDelete` / `CronList`, `RemoteTrigger` (cloud) | External | External |
 | **Hooks & Lifecycle** | `hooks.json` (`SessionStart` tool-mapping injection) | `hooks/claude-code-hooks.json` (`SessionStart` rule injection) | `hooks/codex-hooks.json` (`SessionStart` rule injection) | In-process JS/TS plugin (`index.js`, `.opencode/plugins/justgreg.js`) |
 | **Manifests & Marketplaces** | `.antigravity-plugin/plugin.json` | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` | `package.json`, `index.js`, `.opencode/plugins/`, `.opencode/INSTALL.md` |

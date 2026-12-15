@@ -9,8 +9,8 @@ description: How justgreg maps one set of 15 skills onto native tools across Ant
 
 | Capability | Antigravity | Claude Code | Codex (CLI / App) | OpenCode |
 | :--- | :--- | :--- | :--- | :--- |
-| **Plan & Approval UI** | `ask_question`, plan artifact (`RequestFeedback: true`), `update_steps` | `AskUserQuestion`, `EnterPlanMode` / `ExitPlanMode`, `TodoWrite` | `request_user_input`, `update_plan` | `question`, read-only plan mode, `todowrite` |
-| **Subagents** | `invoke_subagent` (`agents/implementer.md`) | `Agent` (`harnesses/claude-code/agents/implementer.md`) | `spawn_agent` (`harnesses/codex/agents/implementer.toml`) | `task` (`harnesses/opencode/agents/implementer.md`) |
+| **Plan & Approval UI** | `ask_question`, plan artifact (`RequestFeedback: true`), `update_steps` | `AskUserQuestion`, `EnterPlanMode` / `ExitPlanMode`, `TaskCreate` / `TaskUpdate` | `request_user_input`, `update_plan` | `question`, read-only plan mode (`todowrite` when enabled) |
+| **Subagents** | `invoke_subagent` (`agents/implementer.md`) | `Agent` (`harnesses/claude-code/agents/implementer.md`) | `spawn_agent` (`harnesses/codex/agents/implementer.toml`) | `subagent` (V1: `task`) (`harnesses/opencode/agents/implementer.md`) |
 | **Rule Injection** | Root `rules/AGENTS.md` + `hooks.json` (`SessionStart`) | `hooks/claude-code-hooks.json` (`SessionStart`) | `hooks/codex-hooks.json` (`SessionStart`) | `.opencode/plugins/justgreg.js` (V1 & V2, child-session gated) |
 | **Browser QA** | Built-in `browser` subagent | Playwright / Chrome DevTools MCP | Playwright / Chrome DevTools MCP | Configured browser MCP |
 | **Plugin Manifest** | `.antigravity-plugin/plugin.json` | `.claude-plugin/plugin.json` + `marketplace.json` | `.codex-plugin/plugin.json` + `.agents/plugins/marketplace.json` | `package.json`, `index.js`, `.opencode/plugins/` |
