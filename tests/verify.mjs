@@ -227,9 +227,9 @@ test("rules/AGENTS.md is harness-neutral and all 4 harnesses/<harness>/AGENTS.md
 
   const targets = [
     ["harnesses/antigravity/AGENTS.md", "# Harness Tool Mapping (Antigravity)", ["ask_question", "RequestFeedback"]],
-    ["harnesses/claude-code/AGENTS.md", "# Harness Tool Mapping (Claude Code)", ["AskUserQuestion", "EnterPlanMode"]],
+    ["harnesses/claude-code/AGENTS.md", "# Harness Tool Mapping (Claude Code)", ["AskUserQuestion", "EnterPlanMode", "TaskCreate"]],
     ["harnesses/codex/AGENTS.md", "# Harness Tool Mapping (Codex)", ["request_user_input", "update_plan"]],
-    ["harnesses/opencode/AGENTS.md", "# Harness Tool Mapping (OpenCode)", ["question", "read-only plan mode"]],
+    ["harnesses/opencode/AGENTS.md", "# Harness Tool Mapping (OpenCode)", ["question", "read-only plan mode", "subagent"]],
   ];
 
   for (const [relPath, heading, tokens] of targets) {
