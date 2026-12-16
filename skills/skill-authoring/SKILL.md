@@ -7,6 +7,12 @@ description: Conventions for authoring, editing, and auditing portable, multi-ha
 
 Standing rules for skills you create, edit, or audit.
 
+## Skill vs. bundled script vs. tool
+
+- **Prose skill:** workflows, judgment, conventions, or orchestrating existing CLIs and tools.
+- **Skill + bundled script (`scripts/`):** deterministic parsing/transforms, REST/API wrappers, or recurring multi-step logic the model should not re-derive inline every time.
+- **MCP server or native tool (not a skill):** binary data, streaming/real-time events, stateful sessions, or end-to-end OAuth and multi-component auth flows.
+
 ## Frontmatter & triggering
 
 - Every `SKILL.md` must have YAML frontmatter with `name` matching the skill's folder name (lowercase kebab-case).
@@ -14,7 +20,7 @@ Standing rules for skills you create, edit, or audit.
 
 ## Progressive disclosure & signal density
 
-- Keep `SKILL.md` concise and scannable — put core rules and decision order in `SKILL.md`, and push bulky reference tables, templates, or detailed CLI examples into `references/`, `templates/`, or a bundled script's `--help`.
+- Keep `SKILL.md` concise and scannable — put the common path, core rules, and decision order first; push edge cases/pitfalls lower, and move bulky reference tables, templates, or detailed CLI examples into `references/`, `templates/`, or a bundled script's `--help`.
 - Apply the deletion test to every section and bullet: if removing a line would not cause an agent to make a worse decision, cut it.
 - Cut niche scar tissue left over from one-off projects that does not serve the plugin's users, but check `git log -p` before removing an unusual guardrail so you do not drop a real harness or regression fix.
 
@@ -52,3 +58,4 @@ CONFIG_FILE = SKILL_DIR / "references" / "config.txt"
 
 - Search the skill directory for hardcoded personal paths and disallowed shell constructs (`$(...)`, `<<`, literal `~/` in code blocks, stdin body flags).
 - Run every bundled script end-to-end and confirm its offline unit tests pass.
+- Test with a real prompt (plus an adjacent non-matching prompt when triggering is subtle) to confirm the skill loads and the agent follows it cleanly.

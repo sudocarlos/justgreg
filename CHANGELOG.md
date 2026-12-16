@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-16
+
+### Changed
+- Added a **Skill vs. bundled script vs. tool** decision boundary, common-path-first ordering, and prompt-level trigger verification to `skill-authoring`.
+
 ## [0.3.1] - 2026-12-15
 
 ### Changed
