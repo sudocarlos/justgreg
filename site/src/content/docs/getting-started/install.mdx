@@ -46,7 +46,9 @@ codex plugin marketplace add sudocarlos/justgreg
 codex plugin add justgreg@justgreg-marketplace
 ```
 
-You can also launch `codex`, run `/plugins`, find the **justgreg** marketplace, and select **Install**. The Codex plugin auto-loads all 15 skills and injects `rules/AGENTS.md` + `harnesses/codex/AGENTS.md` (`update_plan`, `spawn_agent`) via `SessionStart` hook.
+You can also launch `codex`, run `/plugins`, find the **justgreg** marketplace, and select **Install**. The plugin loads all 15 skills automatically.
+
+See the **Rule Injection Setup** row for the Node.js and hook trust steps. [Harness capability matrix](/reference/harnesses/#capability-matrix)
 
 To also register the custom `implementer` agent type in Codex, copy `harnesses/codex/agents/implementer.toml` to `~/.codex/agents/implementer.toml`.
   </TabItem>

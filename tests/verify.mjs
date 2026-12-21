@@ -99,7 +99,14 @@ test("SessionStart hook emits Antigravity JSON and Claude Code / Codex hookSpeci
     `${core}\n\n${readText("harnesses/claude-code/AGENTS.md").trim()}`,
   );
 
-  const codexOut = execFileSync(process.execPath, [script, "codex"], { encoding: "utf8" });
+  const codexManifest = readJson(".codex-plugin/plugin.json");
+  const codexHooks = readJson(codexManifest.hooks);
+  const codexCommand = codexHooks.hooks.SessionStart[0].hooks[0].command;
+  const codexOut = execFileSync("/bin/sh", ["-c", codexCommand], {
+    cwd: path.dirname(rootDir),
+    encoding: "utf8",
+    env: { PATH: path.dirname(process.execPath), PLUGIN_ROOT: rootDir },
+  });
   const codexJson = JSON.parse(codexOut);
   assert.equal(codexJson.hookSpecificOutput.hookEventName, "SessionStart");
   assert.equal(
