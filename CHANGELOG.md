@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-21
+
+### Fixed
+
+- Fixed the Codex `SessionStart` hook to resolve its script from the installed plugin using `PLUGIN_ROOT`.
+
 ## [0.3.2] - 2026-12-16
 
 ### Changed
