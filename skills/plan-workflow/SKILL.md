@@ -7,6 +7,8 @@ description: End-to-end workflow for non-trivial feature, bug fix, or refactor w
 
 Phases run in one session. Explore the codebase with your harness's read/search tools, draft the plan using the planning and approval workflow in your active `AGENTS.md`, and get **explicit approval before editing code**. Track multi-step execution with your harness's native progress/checklist tool.
 
+If the plan adds or replaces a feature, skill, script, tool or module, run the `gitscout` skill and add its **Existing projects searched** line before asking for approval, even if the plan came from elsewhere. Skip only bug fixes, docs and small edits.
+
 ## Mode selection
 
 Check the project's `CONTRIBUTING.md` first for its recorded default mode so you do not re-ask every session.

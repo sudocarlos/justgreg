@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-22
+
+### Fixed
+
+- Agents now search for existing projects with `gitscout` before asking for approval of a plan that adds or replaces a feature, skill, script, tool or module, including plans written elsewhere, and record the result in an **Existing projects searched** line. `rules/AGENTS.md`, `plan-workflow`, `implement` and `gitscout` share the same trigger.
+
 ## [0.3.3] - 2026-12-21
 
 ### Fixed

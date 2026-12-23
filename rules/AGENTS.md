@@ -16,7 +16,7 @@
 
 # Open Source First
 
-- Before writing new code, tools, or skills from scratch, search for existing projects first using the `gitscout` skill (GitHub and GitLab). Note license (prefer permissive licenses such as MIT/Apache-2.0 when vendoring) and recent activity.
+- Before asking for approval of a plan that adds or replaces a feature, skill, script, tool or module, or building from one, search for existing open-source projects outside this repo with `gitscout`. Do this even if the plan came from elsewhere. Skip only bug fixes, docs and small edits. Add an **Existing projects searched** line to the plan with the search terms, the closest matches with URL, license and recent activity, and whether to adopt, adapt or build new. Prefer permissive licenses such as MIT/Apache-2.0 when vendoring. If a required search didn't happen, write "Not searched" and why. Reading this repo or relying on memory doesn't count as a search.
 - When adapting or vendoring an existing project, keep its license and credit the original. Never clone-and-run unreviewed third-party code.
 
 # Efficiency & Explanations
@@ -51,7 +51,7 @@ Load the matching skill when the task starts; do not wait to be asked.
 - Publishing, tagging, or cutting a release - `github-release`
 - Creating, editing, or deploying GitHub Pages sites and docs - `github-pages`
 - Writing or updating per-feature specs and behavioral tests - `spec-docs`
-- Searching existing open-source projects before building - `gitscout`
+- Planning work that adds or replaces a feature, skill, script, tool or module, before asking for approval - `gitscout`
 - Designing, building, or refactoring Python/shell CLIs or skill scripts - `cli-design`
 - Creating, editing, or auditing skills - `skill-authoring`
 - Switching harnesses mid-task (e.g. hitting token limits) - `handoff`

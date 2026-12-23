@@ -7,11 +7,13 @@ Use these six skills to avoid reinventing existing open-source tools, build clea
 
 ## gitscout
 
-Stdlib-only Python CLI (`skills/gitscout/scripts/gitscout.py`) that searches **GitHub** and **GitLab** before you build anything from scratch — no login and no `gh` CLI required.
+Stdlib-only Python CLI (`skills/gitscout/scripts/gitscout.py`) that searches **GitHub** and **GitLab** before you approve a plan that adds or replaces something — no login and no `gh` CLI required.
 
 - `search "<keywords>"` — ranks repositories by term hits, stars, and forks, surfacing license and recent activity.
 - `tree owner/repo` — inspects a repository's file structure without cloning.
 - `peek owner/repo path/to/file` — reads specific source files safely via unauthenticated REST/raw endpoints.
+
+The plan gets an **Existing projects searched** line with the terms, closest matches, and decision, or "Not searched" and why. Bug fixes, docs and small edits skip the search.
 
 Decision order: **adopt as-is** -> **vendor & adapt** (keeping license and credit) -> **build new** only when nothing fits.
 
@@ -27,7 +29,7 @@ Conventions for designing, building, or refactoring Python/shell CLIs and bundle
 
 End-to-end discipline for non-trivial features, fixes, or refactors (default unless you ask to work directly on the default branch):
 
-1. Draft a plan and obtain explicit user approval before editing code.
+1. Draft a plan, search for existing projects with `gitscout` when it adds or replaces something, and obtain explicit user approval before editing code.
 2. Isolate changes in a dedicated `git worktree`; PR mode adds a GitHub issue and draft PR.
 3. Implement with tests and per-feature spec updates (`spec-docs`).
 4. Run `code-review`, verify CI checks, and wait for explicit approval before merging.

@@ -9,7 +9,7 @@
     {
       "name": "justgreg",
       "description": "Multi-harness vibe-coding and engineering toolkit: rapid CRUD prototyping, UI design, open-source scouting, structured planning, QA, and PR workflows.",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "source": "./",
       "author": {
         "name": "sudocarlos",
