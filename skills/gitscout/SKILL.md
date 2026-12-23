@@ -1,15 +1,16 @@
 ---
 name: gitscout
-description: Scout GitHub and GitLab for existing open-source code, tools, and conventions before building anything from scratch. Use before designing a new feature, skill, module, or standard; skip for trivial local helpers or edits to existing codebase files.
+description: Scout GitHub and GitLab for existing open-source code, tools, and conventions before building. Use when planning work that adds or replaces a feature, skill, script, tool or module, before asking for plan approval, even if the plan came from elsewhere, or when looking for conventions or standards to adopt; skip only bug fixes, docs and small edits.
 ---
 
 # gitscout — scout existing code & conventions before building
 
-One stdlib-only command that answers "has someone already built this, and how is it done elsewhere?" across **GitHub** and **GitLab** before designing a new feature, skill, or standard. Run `python3 scripts/gitscout.py ...` from this skill directory (or `gitscout ...` if shimmed on `PATH`). No login and no `gh` CLI required.
+One stdlib-only command that answers "has someone already built this, and how is it done elsewhere?" across **GitHub** and **GitLab** before you add or replace something. Run `python3 scripts/gitscout.py ...` from this skill directory (or `gitscout ...` if shimmed on `PATH`). No login and no `gh` CLI required.
 
 ## When to use
 
-- Starting a new feature, skill, or module -> run `search "<keywords>"` first.
+- Planning work that adds or replaces a feature, skill, script, tool or module -> run `search "<keywords>"` before asking for approval, even if the plan came from elsewhere. Skip only bug fixes, docs and small edits.
+- Record the result in the plan as an **Existing projects searched** line: search terms, closest matches with URL, license and recent activity, and whether to adopt, adapt or build new.
 - Looking for coding conventions or standards to adopt (naming, layout, licensing) -> search for real examples, then `peek` a few files.
 
 ## Commands
@@ -34,4 +35,4 @@ python3 scripts/gitscout.py tree owner/repo
 - Unauthenticated GitHub search allows ~10 req/min; keep `--limit` small (default 10).
 - On HTTP 403/429, the tool skips that forge with a stderr note — do not hammer retries.
 - Never clone a repo just to evaluate it; use `peek` and `tree`.
-- **Query hygiene & offline fallback:** search with generic capability keywords only (never proprietary codenames or snippets containing secrets); when offline or sandboxed with no network access, skip scouting with a brief note rather than blocking the workflow.
+- **Query hygiene & offline fallback:** search with generic capability keywords only (never proprietary codenames or snippets containing secrets); when offline or sandboxed with no network access, write "Not searched" and why in the plan's **Existing projects searched** line rather than blocking the workflow.

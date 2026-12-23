@@ -250,6 +250,24 @@ test("rules/AGENTS.md is harness-neutral and all 4 harnesses/<harness>/AGENTS.md
   }
 });
 
+test("rule, planning skills, and gitscout share the same open-source search trigger and plan line", () => {
+  const trigger = "adds or replaces a feature, skill, script, tool or module";
+  const shared = [trigger, "bug fixes, docs and small edits", "**Existing projects searched**"];
+  for (const relPath of [
+    "rules/AGENTS.md",
+    "skills/plan-workflow/SKILL.md",
+    "skills/implement/SKILL.md",
+    "skills/gitscout/SKILL.md",
+  ]) {
+    const text = readText(relPath);
+    for (const phrase of shared) {
+      assert.ok(text.includes(phrase), `${relPath} missing shared phrase: ${phrase}`);
+    }
+  }
+  const description = readText("skills/gitscout/SKILL.md").match(/^description: (.*)$/m)[1];
+  assert.ok(description.includes(trigger), "gitscout description must carry the shared trigger");
+});
+
 test("skills and harnesses pass strict shell hygiene with no duplicate skill overlays", () => {
   for (const harness of ["antigravity", "claude-code", "codex", "opencode"]) {
     assert.equal(

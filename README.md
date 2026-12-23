@@ -38,7 +38,7 @@ Once justgreg is installed, you don't need to memorize slash commands. Just desc
 ### Research, Planning & Building
 | Skill | What it does |
 |-------|--------------|
-| `gitscout` | Stdlib-only GitHub + GitLab scout (`search`, `peek`, `tree`) to find existing open-source tools before building from scratch. |
+| `gitscout` | Stdlib-only GitHub + GitLab scout (`search`, `peek`, `tree`) to find existing open-source projects before a plan to add or replace something is approved. |
 | `cli-design` | Human- and agent-ergonomic conventions for Python/shell CLIs and skill scripts (subcommands, standard flags, `--help` examples, streams, exit codes, XDG state, offline tests). |
 | `plan-workflow` | Plan & get approval -> git worktree -> GitHub issue & draft PR (PR mode) or native local-branch merge -> implement -> review -> checks -> merge. |
 | `implement` | Confirm model tier with the user, then execute an approved plan in an isolated `implementer` subagent. |

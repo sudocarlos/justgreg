@@ -19,7 +19,7 @@ Every harness loads `rules/AGENTS.md` on top-level sessions (while keeping child
 - **Don't trust, verify:** Every factual claim must be grounded in a tool check (file read, command output, or search result) with a citation.
 - **Privacy by default:** Prefer local/self-hosted tools, apply least privilege, and keep personal harness configs out of online git repositories.
 - **Ask before publishing (private by default):** Default to **private** and confirm whether a new project should be **private**, **local-only**, or **public** (and on which host) before creating a remote or pushing, then record the choice (along with default workflow mode and privacy/CDN preferences) in `CONTRIBUTING.md` so future sessions do not re-ask.
-- **Open source first:** Run `gitscout` before writing new tools or skills from scratch; keep licenses and credit when adapting permissive open-source code.
+- **Open source first:** Run `gitscout` before asking for approval of a plan that adds or replaces a feature, skill, script, tool or module, and record the result in the plan as **Existing projects searched**; keep licenses and credit when adapting permissive open-source code.
 
 ## Optional companion: Ponytail
 
